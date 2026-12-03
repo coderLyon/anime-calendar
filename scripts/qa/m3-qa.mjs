@@ -20,9 +20,22 @@ function seedFollows() {
   const add = (it) => {
     const key = norm(it.title);
     if (!F[key]) F[key] = { key, title: it.title, platforms: [], followedAt: "2026-07-25" };
+    // 按平台去重：生产逻辑（toggleFollow）保证同一追番条目内每个平台只出现一次；
+    // 种子若重复 push 会渲染出多行「同一平台 · 同一集」，与真实 UI 不符并干扰视觉验收。
+    if (F[key].platforms.some((p) => p.platform === it.platform)) return;
     F[key].platforms.push({ platform: it.platform, url: it.url ?? "#", episode: it.episode, updateTime: it.updateTime });
   };
   for (const it of items.filter((i) => i.date === todayStr).slice(0, 6)) add(it);
+  // 优先纳入「跨平台同标题」条目：多平台行的视觉验收依赖它们真实存在，
+  // 随机取样常常一个都取不到，会让「展开后多平台行」断言空跑。
+  const platCount = new Map();
+  for (const it of items) {
+    if (!platCount.has(norm(it.title))) platCount.set(norm(it.title), new Set());
+    platCount.get(norm(it.title)).add(it.platform);
+  }
+  const multiTitles = new Set([...platCount].filter(([, s]) => s.size > 1).map(([k]) => k));
+  for (const it of items.filter((i) => multiTitles.has(norm(i.title)))) add(it);
+
   const byDay = new Map();
   for (const it of items.filter((i) => i.date !== todayStr)) {
     if (!byDay.has(it.date)) byDay.set(it.date, []);
@@ -175,13 +188,30 @@ r = await p.evaluate(() => {
   const tab = document.querySelector(".m-tab");
   const star = document.querySelector(".m-card .star-btn") ?? document.querySelector(".star-btn");
   const starBefore = star ? getComputedStyle(star, "::before") : null;
+  const insetStr = starBefore?.inset ?? "";
+  // 解析 ::before 的 inset（-9px 或 "-8px -8px -8px -8px"），取绝对值作为扩张量
+  const insetAbs = insetStr
+    .split(" ")
+    .map((s) => Math.abs(parseFloat(s)))
+    .filter((n) => !Number.isNaN(n));
+  const expand = insetAbs[0] ?? 0;
+  const starSize = star ? Math.round(star.getBoundingClientRect().width) : 0;
   return {
     tabH: tab ? Math.round(tab.getBoundingClientRect().height) : 0,
-    starInset: starBefore?.inset ?? "",
-    starSize: star ? Math.round(star.getBoundingClientRect().width) : 0,
+    starInset: insetStr,
+    starSize,
+    // 命中区直径 = 视觉尺寸 + 2×扩张量
+    starHit: starSize + expand * 2,
   };
 });
-check("触控目标：Tab ≥44px / 星标命中区扩大（::before -9px）", r.tabH >= 44 && r.starInset.includes("-9px"), JSON.stringify(r));
+// 断言改为校验「实际命中区尺寸 ≥44px」，而不是硬编码某次实现的 inset 字面值：
+// 命中区 = 按钮视觉尺寸 + 2×|inset|，不同组件的视觉尺寸不同（桌面 26px / 移动 32px），
+// 用字面值断言会在合理调整视觉尺寸时误报。
+check(
+  "触控目标：Tab ≥44px / 星标命中区 ≥44px",
+  r.tabH >= 44 && r.starHit >= 44,
+  `tabH=${r.tabH} starSize=${r.starSize} inset=${r.starInset} hit=${r.starHit}`,
+);
 await p.close();
 
 // 卡片点击直达最新集（拦截 window.open 捕获 URL）

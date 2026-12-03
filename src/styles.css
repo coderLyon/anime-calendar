@@ -381,6 +381,10 @@ svg { display: block; }
 .plat-logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .tab .plat-logo { width: 17px; height: 17px; }
 .chip .plat-logo { width: 15px; height: 15px; }
+/* 基础尺寸兜底：此前 .plat-dot 只在 .tab / .card-meta / .today-strip-body
+   等限定上下文中定义宽高，导致追番列表的 .fi-link 内圆点为 0×0 完全不可见
+   （多平台行看不出属于哪个平台）。各上下文仍可覆盖成更小尺寸。 */
+.plat-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .plat-dot.bili { background: var(--bili); }
 .plat-dot.tencent { background: var(--tencent); }
 .plat-dot.youku { background: var(--youku); }
@@ -813,8 +817,16 @@ svg { display: block; }
   .brand-sub { display: none; }
   .header-actions { gap: 2px; }
   .btn { padding: 0 10px; height: 34px; }
-  .btn.ghost span { display: none; }            /* 图标为主的紧凑按钮 */
-  .btn.ghost { width: 34px; padding: 0; justify-content: center; }
+  /* 图标为主的操作按钮收窄为 34px 方钮。
+     限定在「页面级操作按钮」范围内：原先直接写 .btn.ghost 会误伤卡片内的
+     文字按钮（实测「忽略断更提示」被压成 34px 宽、文字溢出边框）。 */
+  .page-actions .btn.ghost,
+  .cal-nav .btn.ghost,
+  .week-nav .btn.ghost {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
   .header-actions .btn-text { display: none; } /* 移动端 Header 按钮图标化 */
   .page-head h1 { font-size: 21px; }
   .page-head .sub { font-size: 12px; }
@@ -1171,6 +1183,13 @@ svg { display: block; }
   align-items: center;
   gap: 8px;
   margin-top: 6px;
+  flex-wrap: wrap;
+}
+/* 「忽略断更提示」在窄列（移动端追番卡）内会被挤成竖排 4 行：
+   按钮文字必须不换行，且不能被 flex 压缩。 */
+.missed-row .btn {
+  flex: none;
+  white-space: nowrap;
 }
 .tag.missed {
   background: var(--surface-2);
