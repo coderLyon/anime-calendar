@@ -21,7 +21,26 @@ const FINISHED_RE = /(大结局|完结|已完结|全\s*\d+\s*(话|集)|\d+\s*(�
  */
 const SHOW_PAGE_DELAY_MS = 3000;
 
-export async function scrape({ fetchLimit = 40, log = () => {} } = {}) {
+/**
+ * 时长富集的时间预算（毫秒）与熔断阈值。
+ *
+ * 背景：show_page 是「增强项」——时长/总集数缺失只影响卡片上多显示一个「约 N 分钟」，
+ * 而条目本身（标题/封面/集数/时间/直达链接）在进入富集前就已经全部拿到了。
+ * 但 show_page 在数据中心 IP（如 GitHub Actions）会被优酷 IP 级风控，
+ * 2026-12 CI 实测 38 条里 37 条被拦，若继续按条死磕，会把 240s 平台超时耗尽，
+ * 导致 scrape() 整体抛错、**连已有基础数据一起被丢弃并回退旧快照**。
+ *
+ * 因此：超预算或连续被拦即提前收工，已取到的时长照常保留，缺失的留空不影响发布。
+ */
+const ENRICH_BUDGET_MS = 90_000;
+/** 连续被风控多少次就判定「当前 IP 已被风控」，停止富集 */
+const ENRICH_MAX_CONSECUTIVE_BLOCKS = 6;
+
+/**
+ * 进度回调：抓到底层基础数据（条目已完整可发布）时立即登记。
+ * 供 sync.mjs 在平台超时后仍能保留这批数据，而不是整份退回旧快照。
+ */
+export async function scrape({ fetchLimit = 40, log = () => {}, onPartial } = {}) {
   const html = await fetchText("https://www.youku.com/ku/webcomic", { referer: "https://www.youku.com/" });
   const dataText = extractAssignedObject(html, "__INITIAL_DATA__");
   if (!dataText) throw new Error("页面结构变化：未找到 window.__INITIAL_DATA__");
@@ -82,6 +101,11 @@ export async function scrape({ fetchLimit = 40, log = () => {} } = {}) {
   }
 
   const deduped = dedupSvip(items, log);
+  // 基础数据已完整（标题/封面/集数/时间/链接）：先登记，再进入可选的时长富集。
+  // 这样即便富集阶段被风控拖到平台超时，sync 仍能拿到这批可用数据。
+  if (typeof onPartial === "function") {
+    onPartial({ platform: PLATFORM, label: LABEL, items: deduped, fetchedAt: new Date().toISOString(), warnings: [] });
+  }
   await enrichDurations(deduped, { fetchLimit, log });
 
   return { platform: PLATFORM, label: LABEL, items: deduped, fetchedAt: new Date().toISOString(), warnings: [] };
@@ -177,7 +201,21 @@ async function enrichDurations(items, { fetchLimit, log }) {
   const totals = new Map();
   const uniq = [...new Map(items.map((i) => [i.title, i])).values()].slice(0, Math.max(fetchLimit, 80));
   const failed = [];
+  const startedAt = Date.now();
+  let consecutiveBlocks = 0;
+  let aborted = false;
   for (const it of uniq) {
+    // 预算/熔断检查：富集是增强项，宁可少几条时长也不能拖垮整轮同步
+    if (Date.now() - startedAt > ENRICH_BUDGET_MS) {
+      log(`时长富集超出 ${ENRICH_BUDGET_MS / 1000}s 预算，提前收工（已取到 ${[...results.values()].filter((v) => v != null).length}/${uniq.length}）`);
+      aborted = true;
+      break;
+    }
+    if (consecutiveBlocks >= ENRICH_MAX_CONSECUTIVE_BLOCKS) {
+      log(`连续 ${consecutiveBlocks} 条命中风控，判定当前出口 IP 已被风控，停止时长富集（基础数据不受影响）`);
+      aborted = true;
+      break;
+    }
     let dur = null;
     let realVid = null;
     try {
@@ -185,9 +223,11 @@ async function enrichDurations(items, { fetchLimit, log }) {
       dur = extractDurations(pageHtml);
       const tot = extractEpisodeTotal(pageHtml);
       if (tot != null) totals.set(it.title, tot);
+      consecutiveBlocks = 0;
     } catch (err) {
       realVid = err?.realVid ?? null;
       log(`show_page 富集失败 ${it.title}: ${err.message}`);
+      if (/反爬挑战|风控/.test(String(err?.message ?? ""))) consecutiveBlocks++;
     }
     // 播放页兜底：优先挑战页带出的真实 videoId，其次条目 previewInfo.videoId（预览短片，仅作兜底）
     if (dur == null) {
@@ -208,7 +248,8 @@ async function enrichDurations(items, { fetchLimit, log }) {
     await sleep(SHOW_PAGE_DELAY_MS);
   }
 
-  if (failed.length) {
+  // 已被判定风控/超预算时不再重试，否则只会把剩余预算全部耗在必然失败的重试上
+  if (failed.length && !aborted) {
     log(`首轮 ${failed.length} 条未取到时长，冷却 12s 后二次重试…`);
     await sleep(12000);
     for (const it of failed) {
@@ -227,9 +268,12 @@ async function enrichDurations(items, { fetchLimit, log }) {
   }
 
   const stillMissing = uniq.filter((it) => results.get(it.title) == null);
-  if (stillMissing.length) {
+  // 浏览器兜底同样受预算约束：它在被 IP 风控时一样失败，且单条要 30s+
+  if (stillMissing.length && !aborted) {
     log(`仍缺时长 ${stillMissing.length} 条，启动浏览器兜底…`);
     await enrichViaBrowser(stillMissing, results, totals, log);
+  } else if (stillMissing.length) {
+    log(`${stillMissing.length} 条时长缺失，已跳过兜底（基础数据完整，不影响发布）`);
   }
 
   for (const it of items) {

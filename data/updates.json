@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T16:06:29.437Z",
+  "generatedAt": "2026-12-03T16:14:52.676Z",
   "platforms": [
     {
       "platform": "bili",
@@ -387,7 +387,7 @@
           "predicted": true
         }
       ],
-      "fetchedAt": "2026-12-03T16:00:31.865Z",
+      "fetchedAt": "2026-12-03T16:11:26.262Z",
       "warnings": [
         "已保留 2 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
         "已生成下周预计排期 11 条（本周未完结条目 +7 天推导，前端标「预计」）"
@@ -401,14 +401,14 @@
           "id": "youku-fdca5177ae604c66bdb8-2026-11-30",
           "platform": "youku",
           "title": "一斩苍穹",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/88a2048794f0441b8eabdfd9231cef7d.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/f06739221b944723901079443134db76.webp.jpg",
           "episode": "第20话",
           "updateTime": "10:00",
           "date": "2026-11-30",
           "weekday": 1,
           "svip": true,
           "url": "https://www.youku.com/show_page/id_fdca5177ae604c66bdb8.html",
-          "videoId": "XNjU0MTY1NjIwMA==",
+          "videoId": "XNjU3NDc0MDg2OA==",
           "badge": "独播",
           "duration": 1491.6,
           "rule": "每周一、二更新",
@@ -605,7 +605,7 @@
           "id": "youku-babb02b2839847ff901c-2026-11-30",
           "platform": "youku",
           "title": "一具枯骨，逆天修成仙",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/384181d485a94bbc8a8e7f14007480ed.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/9b9678579ef0458492fd731c613e587d.webp.jpg",
           "episode": "第981话",
           "updateTime": "10:00",
           "date": "2026-11-30",
@@ -629,7 +629,7 @@
           "weekday": 1,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_ebadea91856e40a4abc3.html",
-          "videoId": "XNjU1NDg1NTk2OA==",
+          "videoId": "XNjU0NTkxMjIwNA==",
           "badge": "逐集限免",
           "duration": 331.07,
           "rule": "每周一更新",
@@ -656,7 +656,7 @@
           "id": "youku-dcfc646c60664dab978b-2026-12-01",
           "platform": "youku",
           "title": "邪魔墨然",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff3e690018fa4701a4dbf23f04a2ef71.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff1070d546394d7e8b320ccabde92334.webp.jpg",
           "episode": "第89话",
           "updateTime": "10:00",
           "date": "2026-12-01",
@@ -884,7 +884,7 @@
           "weekday": 3,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_dbccb2a12e0346a4ba80.html",
-          "videoId": "XNjU2NDU0NDYwMA==",
+          "videoId": "XNjU2NDU0NDYwOA==",
           "badge": "VIP",
           "duration": 143.33,
           "rule": "每周三、四更新",
@@ -1003,7 +1003,7 @@
           "weekday": 3,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cdab226ab6764c6aafeb.html",
-          "videoId": "XNjU4Mjc4NDk0MA==",
+          "videoId": "XNjU4Mjc4MjE1Mg==",
           "badge": "VIP",
           "duration": 265.47,
           "rule": "每周三、四更新",
@@ -1054,28 +1054,11 @@
           "weekday": 3,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cebbaa0b238a4067898a.html",
-          "videoId": "XNjU3MTgwODYwMA==",
+          "videoId": "XNjU4MTM4MTc4OA==",
           "badge": "VIP",
           "duration": 141.83,
           "rule": "每周三更新",
           "total": 475
-        },
-        {
-          "id": "youku-bebd79f97fd94cbabf79-2026-12-02",
-          "platform": "youku",
-          "title": "永夜苟神：十万住户供我发育",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/7036f1b3ce5c4a2cbddbcef42ca301b5.webp.jpg",
-          "episode": "第413话",
-          "updateTime": "10:00",
-          "date": "2026-12-02",
-          "weekday": 3,
-          "svip": false,
-          "url": "https://www.youku.com/show_page/id_bebd79f97fd94cbabf79.html",
-          "videoId": "XNjU5MDcxNjA2OA==",
-          "badge": "VIP",
-          "duration": 90.37,
-          "rule": "每周三更新",
-          "total": 803
         },
         {
           "id": "youku-beebe290abee445a8c6e-2026-12-02",
@@ -1122,17 +1105,16 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_eabedc9465724a09b03d.html",
-          "videoId": "XNjU2Mjk4ODM4NA==",
+          "videoId": "XNjU1Mzg4OTYxNg==",
           "badge": "独播",
-          "duration": 1401.6,
-          "rule": "每周四更新",
-          "total": 25
+          "duration": null,
+          "rule": "每周四更新"
         },
         {
           "id": "youku-bcfc6821cef74fa9ab12-2026-12-03",
           "platform": "youku",
           "title": "鬼甲钟馗",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/751c5c38a23248758992c55e214396cb.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/a040309baaa24add95c5d4eeec3a2ef3.webp.jpg",
           "episode": "42话全",
           "updateTime": "10:00",
           "date": "2026-12-03",
@@ -1141,25 +1123,23 @@
           "url": "https://www.youku.com/show_page/id_bcfc6821cef74fa9ab12.html",
           "videoId": "XNjU3MjA5NDIxNg==",
           "badge": "独播",
-          "duration": 539,
-          "total": 42
+          "duration": null
         },
         {
           "id": "youku-afbe218f2b834b8698e7-2026-12-03",
           "platform": "youku",
           "title": "轩辕小豆之山海奇缘",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/6ffa084aeb7449a5b81fdc4825a5b821.webp.png",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/7ef0515c8883491db1fcece4ae4a7fce.webp.png",
           "episode": "第85话",
           "updateTime": "10:00",
           "date": "2026-12-03",
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_afbe218f2b834b8698e7.html",
-          "videoId": "XNjQ1OTA2MDM4MA==",
+          "videoId": "XNjUzODU4OTQ5Ng==",
           "badge": "逐集限免",
-          "duration": 193.84,
-          "rule": "每周四更新",
-          "total": 90
+          "duration": null,
+          "rule": "每周四更新"
         },
         {
           "id": "youku-dcea61fef8d24913b2ed-2026-12-03",
@@ -1191,9 +1171,8 @@
           "url": "https://www.youku.com/show_page/id_cfafa6177322422a8a82.html",
           "videoId": "XNjU5NjYyMzY2OA==",
           "badge": null,
-          "duration": 241.87,
-          "rule": "每周四更新",
-          "total": 1116
+          "duration": null,
+          "rule": "每周四更新"
         },
         {
           "id": "youku-eabfc433f2964eccbf56-2026-12-03",
@@ -1257,45 +1236,11 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_dbccb2a12e0346a4ba80.html",
-          "videoId": "XNjU2NDU0NDYwMA==",
+          "videoId": "XNjU2NDU0NDYwOA==",
           "badge": "VIP",
           "duration": 143.33,
           "rule": "每周三、四更新",
           "total": 1521
-        },
-        {
-          "id": "youku-edcc6fc1fa6f4e3fa8db-2026-12-03",
-          "platform": "youku",
-          "title": "重生换亲成团宠！天降福妹旺家门",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/4aaf326147844fc18360ba608b52ff2f.webp.jpg",
-          "episode": "第24话",
-          "updateTime": "10:00",
-          "date": "2026-12-03",
-          "weekday": 4,
-          "svip": false,
-          "url": "https://www.youku.com/show_page/id_edcc6fc1fa6f4e3fa8db.html",
-          "videoId": "XNjU4MTQ5NjE2NA==",
-          "badge": null,
-          "duration": 126.3,
-          "rule": "每周四更新",
-          "total": 204
-        },
-        {
-          "id": "youku-ceecc0c37d9e48738ac8-2026-12-03",
-          "platform": "youku",
-          "title": "无限白粥，朕可是忠臣啊",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/4b8bd63e68994708855b55be58905f1b.webp.jpg",
-          "episode": "第50话",
-          "updateTime": "10:00",
-          "date": "2026-12-03",
-          "weekday": 4,
-          "svip": false,
-          "url": "https://www.youku.com/show_page/id_ceecc0c37d9e48738ac8.html",
-          "videoId": "XNjU4MzM1OTA2MA==",
-          "badge": null,
-          "duration": 190.3,
-          "rule": "每周四更新",
-          "total": 1000
         },
         {
           "id": "youku-ecfd53434fc6421e8588-2026-12-03",
@@ -1310,9 +1255,8 @@
           "url": "https://www.youku.com/show_page/id_ecfd53434fc6421e8588.html",
           "videoId": "XNjU5MDcxMTY0MA==",
           "badge": "逐集限免",
-          "duration": 172.77,
-          "rule": "每周四、五、六更新",
-          "total": 126
+          "duration": null,
+          "rule": "每周四、五、六更新"
         },
         {
           "id": "youku-cedaacfc4f954ec18bf9-2026-12-03",
@@ -1325,11 +1269,10 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cedaacfc4f954ec18bf9.html",
-          "videoId": "XNjU3ODI4OTI0NA==",
+          "videoId": "XNjU3ODI5MzY5Mg==",
           "badge": "VIP",
-          "duration": 173.6,
-          "rule": "每周四、五更新",
-          "total": 2089
+          "duration": null,
+          "rule": "每周四、五更新"
         },
         {
           "id": "youku-beaf7e5816bf441798c3-2026-12-03",
@@ -1342,11 +1285,10 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_beaf7e5816bf441798c3.html",
-          "videoId": "XNjU3MzQ0MzU0OA==",
+          "videoId": "XNjU4MzA3NjEyNA==",
           "badge": "VIP",
-          "duration": 206.5,
-          "rule": "每周四、五更新",
-          "total": 1643
+          "duration": null,
+          "rule": "每周四、五更新"
         },
         {
           "id": "youku-cdab226ab6764c6aafeb-2026-12-03",
@@ -1359,7 +1301,7 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cdab226ab6764c6aafeb.html",
-          "videoId": "XNjU4Mjc4NDk0MA==",
+          "videoId": "XNjU4Mjc4MjE1Mg==",
           "badge": "VIP",
           "duration": 265.47,
           "rule": "每周三、四更新",
@@ -1369,24 +1311,23 @@
           "id": "youku-adaec02f09f9469ab8d8-2026-12-04",
           "platform": "youku",
           "title": "沧元图",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/9f3068bcedb646639a32e1e7f4b444b7.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/9e39ceacb9ce426099e61fbaf4981bc1.webp.jpg",
           "episode": "第105话",
           "updateTime": "10:00",
           "date": "2026-12-04",
           "weekday": 5,
           "svip": true,
           "url": "https://www.youku.com/show_page/id_adaec02f09f9469ab8d8.html",
-          "videoId": "XNjUyOTcxMzAyNA==",
+          "videoId": "XNjUxOTI0OTk0OA==",
           "badge": "独播",
-          "duration": 1415.56,
-          "rule": "每周五、六更新",
-          "total": 129
+          "duration": null,
+          "rule": "每周五、六更新"
         },
         {
           "id": "youku-dcfc646c60664dab978b-2026-12-04",
           "platform": "youku",
           "title": "邪魔墨然",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff3e690018fa4701a4dbf23f04a2ef71.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff1070d546394d7e8b320ccabde92334.webp.jpg",
           "episode": "第89话",
           "updateTime": "10:00",
           "date": "2026-12-04",
@@ -1403,7 +1344,7 @@
           "id": "youku-bcfc6821cef74fa9ab12-2026-12-04",
           "platform": "youku",
           "title": "鬼甲钟馗",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/751c5c38a23248758992c55e214396cb.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/a040309baaa24add95c5d4eeec3a2ef3.webp.jpg",
           "episode": "42话全",
           "updateTime": "10:00",
           "date": "2026-12-04",
@@ -1412,8 +1353,7 @@
           "url": "https://www.youku.com/show_page/id_bcfc6821cef74fa9ab12.html",
           "videoId": "XNjU3MjA5NDIxNg==",
           "badge": "独播",
-          "duration": 539,
-          "total": 42
+          "duration": null
         },
         {
           "id": "youku-abeebfa336a443f48d2d-2026-12-04",
@@ -1426,11 +1366,10 @@
           "weekday": 5,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_abeebfa336a443f48d2d.html",
-          "videoId": "XNjU1ODI0MjczNg==",
+          "videoId": "XNjU1ODI0NDA1Mg==",
           "badge": "VIP",
-          "duration": 179.5,
-          "rule": "每周五、日更新",
-          "total": 1687
+          "duration": null,
+          "rule": "每周五、日更新"
         },
         {
           "id": "youku-eafa12d891be453f9467-2026-12-04",
@@ -1462,9 +1401,8 @@
           "url": "https://www.youku.com/show_page/id_ecfd53434fc6421e8588.html",
           "videoId": "XNjU5MDcxMTY0MA==",
           "badge": "逐集限免",
-          "duration": 172.77,
-          "rule": "每周四、五、六更新",
-          "total": 126
+          "duration": null,
+          "rule": "每周四、五、六更新"
         },
         {
           "id": "youku-eabfc433f2964eccbf56-2026-12-04",
@@ -1496,9 +1434,8 @@
           "url": "https://www.youku.com/show_page/id_dedeb60970b348c69824.html",
           "videoId": "XNjU4MTMwNTczMg==",
           "badge": null,
-          "duration": 211.6,
-          "rule": "每周五更新",
-          "total": 30
+          "duration": null,
+          "rule": "每周五更新"
         },
         {
           "id": "youku-dffcad28a93c47a7b6e6-2026-12-04",
@@ -1513,9 +1450,8 @@
           "url": "https://www.youku.com/show_page/id_dffcad28a93c47a7b6e6.html",
           "videoId": "XNjU4OTM5MjE5Ng==",
           "badge": "首播",
-          "duration": 188.46,
-          "rule": "每周五更新",
-          "total": 100
+          "duration": null,
+          "rule": "每周五更新"
         },
         {
           "id": "youku-bdeac7dabc734cc48aeb-2026-12-04",
@@ -1530,9 +1466,8 @@
           "url": "https://www.youku.com/show_page/id_bdeac7dabc734cc48aeb.html",
           "videoId": "XNjU4MzcwNzk1Ng==",
           "badge": null,
-          "duration": 163.53,
-          "rule": "每周五更新",
-          "total": 1068
+          "duration": null,
+          "rule": "每周五更新"
         },
         {
           "id": "youku-bfddef2bb2f046e5ae01-2026-12-04",
@@ -1547,9 +1482,8 @@
           "url": "https://www.youku.com/show_page/id_bfddef2bb2f046e5ae01.html",
           "videoId": "XNjU5Njk2MTE4MA==",
           "badge": null,
-          "duration": 98.87,
-          "rule": "每周五更新",
-          "total": 956
+          "duration": null,
+          "rule": "每周五更新"
         },
         {
           "id": "youku-dfcced3cc2af4d948aea-2026-12-04",
@@ -1564,9 +1498,8 @@
           "url": "https://www.youku.com/show_page/id_dfcced3cc2af4d948aea.html",
           "videoId": "XNjU5Mjk5MTI5Mg==",
           "badge": "VIP",
-          "duration": 123.47,
-          "rule": "每周五更新",
-          "total": 1090
+          "duration": null,
+          "rule": "每周五更新"
         },
         {
           "id": "youku-cedaacfc4f954ec18bf9-2026-12-04",
@@ -1579,11 +1512,10 @@
           "weekday": 5,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cedaacfc4f954ec18bf9.html",
-          "videoId": "XNjU3ODI4OTI0NA==",
+          "videoId": "XNjU3ODI5MzY5Mg==",
           "badge": "VIP",
-          "duration": 173.6,
-          "rule": "每周四、五更新",
-          "total": 2089
+          "duration": null,
+          "rule": "每周四、五更新"
         },
         {
           "id": "youku-beaf7e5816bf441798c3-2026-12-04",
@@ -1596,11 +1528,10 @@
           "weekday": 5,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_beaf7e5816bf441798c3.html",
-          "videoId": "XNjU3MzQ0MzU0OA==",
+          "videoId": "XNjU4MzA3NjEyNA==",
           "badge": "VIP",
-          "duration": 206.5,
-          "rule": "每周四、五更新",
-          "total": 1643
+          "duration": null,
+          "rule": "每周四、五更新"
         },
         {
           "id": "youku-ebbc85b6c57d404792f9-2026-12-04",
@@ -1615,9 +1546,8 @@
           "url": "https://www.youku.com/show_page/id_ebbc85b6c57d404792f9.html",
           "videoId": "XNjUzNzMwNDY5Ng==",
           "badge": "逐集限免",
-          "duration": 841.96,
-          "rule": "每周五更新",
-          "total": 220
+          "duration": null,
+          "rule": "每周五更新"
         },
         {
           "id": "youku-caab6ed59a5547a78fb1-2026-12-05",
@@ -1630,11 +1560,10 @@
           "weekday": 6,
           "svip": true,
           "url": "https://www.youku.com/show_page/id_caab6ed59a5547a78fb1.html",
-          "videoId": "XNjUyNTI0MjA5Ng==",
+          "videoId": "XNjQ5MDI4NzcxMg==",
           "badge": "独播",
-          "duration": 1612.88,
-          "rule": "每周六、日更新",
-          "total": 78
+          "duration": null,
+          "rule": "每周六、日更新"
         },
         {
           "id": "youku-bcdc453da8d448fcade7-2026-12-05",
@@ -1649,9 +1578,8 @@
           "url": "https://www.youku.com/show_page/id_bcdc453da8d448fcade7.html",
           "videoId": "XNjU4MTk1MzIxMg==",
           "badge": "逐集限免",
-          "duration": 528.83,
-          "rule": "每周六、日更新",
-          "total": 21
+          "duration": null,
+          "rule": "每周六、日更新"
         },
         {
           "id": "youku-eebee0c071bc4933adff-2026-12-05",
@@ -1666,9 +1594,8 @@
           "url": "https://www.youku.com/show_page/id_eebee0c071bc4933adff.html",
           "videoId": "XNjU2MDAxMjA1Mg==",
           "badge": "逐集限免",
-          "duration": 522.33,
-          "rule": "每周六、日更新",
-          "total": 40
+          "duration": null,
+          "rule": "每周六、日更新"
         },
         {
           "id": "youku-fabf217080064c44a086-2026-12-05",
@@ -1681,11 +1608,10 @@
           "weekday": 6,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_fabf217080064c44a086.html",
-          "videoId": "XNjQ1MDQxNDIwMA==",
+          "videoId": "XNjQ0ODYyMjkyOA==",
           "badge": "VIP",
-          "duration": 185.92,
-          "rule": "每周六更新",
-          "total": 180
+          "duration": null,
+          "rule": "每周六更新"
         },
         {
           "id": "youku-cdcbc18a91b74e4a925f-2026-12-05",
@@ -1700,9 +1626,8 @@
           "url": "https://www.youku.com/show_page/id_cdcbc18a91b74e4a925f.html",
           "videoId": "XNjU1NzU0MjAzNg==",
           "badge": "VIP",
-          "duration": 254.56,
-          "rule": "每周六更新",
-          "total": 32
+          "duration": null,
+          "rule": "每周六更新"
         },
         {
           "id": "youku-acbb4ce441d1436bb010-2026-12-05",
@@ -1717,9 +1642,8 @@
           "url": "https://www.youku.com/show_page/id_acbb4ce441d1436bb010.html",
           "videoId": "XNjU5Nzc4NjU0MA==",
           "badge": null,
-          "duration": 140.71,
-          "rule": "每周六更新",
-          "total": 308
+          "duration": null,
+          "rule": "每周六更新"
         },
         {
           "id": "youku-fbae0f2b9bef4fdaab71-2026-12-05",
@@ -1751,9 +1675,8 @@
           "url": "https://www.youku.com/show_page/id_ecfd53434fc6421e8588.html",
           "videoId": "XNjU5MDcxMTY0MA==",
           "badge": "逐集限免",
-          "duration": 172.77,
-          "rule": "每周四、五、六更新",
-          "total": 126
+          "duration": null,
+          "rule": "每周四、五、六更新"
         },
         {
           "id": "youku-eabfc433f2964eccbf56-2026-12-05",
@@ -1790,23 +1713,6 @@
           "total": 179
         },
         {
-          "id": "youku-bced6d2d74fb43fcbe7e-2026-12-05",
-          "platform": "youku",
-          "title": "穿成悍女嫁渔夫，赶海致富旺渔村",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/4a4f39dfe9a849378645cbf013d39719.webp.jpg",
-          "episode": "第142话",
-          "updateTime": "10:00",
-          "date": "2026-12-05",
-          "weekday": 6,
-          "svip": false,
-          "url": "https://www.youku.com/show_page/id_bced6d2d74fb43fcbe7e.html",
-          "videoId": "XNjU4NDM2MjAyOA==",
-          "badge": null,
-          "duration": 86.43,
-          "rule": "每周六更新",
-          "total": 672
-        },
-        {
           "id": "youku-dddbb19fbbed47b49ab1-2026-12-05",
           "platform": "youku",
           "title": "凡人百世书",
@@ -1817,11 +1723,10 @@
           "weekday": 6,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_dddbb19fbbed47b49ab1.html",
-          "videoId": "XNjU5MzkyNzUyNA==",
+          "videoId": "XNjU5MzkyNzU0NA==",
           "badge": null,
-          "duration": 122.77,
-          "rule": "每周六更新",
-          "total": 911
+          "duration": null,
+          "rule": "每周六更新"
         },
         {
           "id": "youku-cc003400962411de83b1-2026-12-05",
@@ -1834,9 +1739,9 @@
           "weekday": 6,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cc003400962411de83b1.html",
-          "videoId": "XNjQ1NTEwNjg3Ng==",
+          "videoId": "XNjQwMzQ3MTMyOA==",
           "badge": "VIP",
-          "duration": 1493.04,
+          "duration": null,
           "rule": "每周六更新"
         },
         {
@@ -1852,15 +1757,14 @@
           "url": "https://www.youku.com/show_page/id_bcdc453da8d448fcade7.html",
           "videoId": "XNjU4MTk1MzIxMg==",
           "badge": "逐集限免",
-          "duration": 528.83,
-          "rule": "每周六、日更新",
-          "total": 21
+          "duration": null,
+          "rule": "每周六、日更新"
         },
         {
           "id": "youku-dcfc646c60664dab978b-2026-12-06",
           "platform": "youku",
           "title": "邪魔墨然",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff3e690018fa4701a4dbf23f04a2ef71.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff1070d546394d7e8b320ccabde92334.webp.jpg",
           "episode": "第89话",
           "updateTime": "10:00",
           "date": "2026-12-06",
@@ -1903,9 +1807,8 @@
           "url": "https://www.youku.com/show_page/id_eebee0c071bc4933adff.html",
           "videoId": "XNjU2MDAxMjA1Mg==",
           "badge": "逐集限免",
-          "duration": 522.33,
-          "rule": "每周六、日更新",
-          "total": 40
+          "duration": null,
+          "rule": "每周六、日更新"
         },
         {
           "id": "youku-abeebfa336a443f48d2d-2026-12-06",
@@ -1918,11 +1821,10 @@
           "weekday": 7,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_abeebfa336a443f48d2d.html",
-          "videoId": "XNjU1ODI0MjczNg==",
+          "videoId": "XNjU1ODI0NDA1Mg==",
           "badge": "VIP",
-          "duration": 179.5,
-          "rule": "每周五、日更新",
-          "total": 1687
+          "duration": null,
+          "rule": "每周五、日更新"
         },
         {
           "id": "youku-bdade0fac6974fc19da0-2026-12-06",
@@ -1971,9 +1873,8 @@
           "url": "https://www.youku.com/show_page/id_aeab51c3589a4018b21b.html",
           "videoId": "XNjU4ODkyNTYwMA==",
           "badge": null,
-          "duration": 130.6,
-          "rule": "每周日更新",
-          "total": 83
+          "duration": null,
+          "rule": "每周日更新"
         },
         {
           "id": "youku-ddfd1516c4834a5985c1-2026-12-06",
@@ -1988,9 +1889,8 @@
           "url": "https://www.youku.com/show_page/id_ddfd1516c4834a5985c1.html",
           "videoId": "XNjU5ODY0MTAwOA==",
           "badge": null,
-          "duration": 134.23,
-          "rule": "每周日更新",
-          "total": 1582
+          "duration": null,
+          "rule": "每周日更新"
         },
         {
           "id": "youku-bdaa3faaf0cb4a199674-2026-12-06",
@@ -2005,9 +1905,8 @@
           "url": "https://www.youku.com/show_page/id_bdaa3faaf0cb4a199674.html",
           "videoId": "XNjU5NDUyMjg4OA==",
           "badge": null,
-          "duration": 107.2,
-          "rule": "每周日更新",
-          "total": 542
+          "duration": null,
+          "rule": "每周日更新"
         },
         {
           "id": "youku-befe3516b9ca4b0e9141-2026-12-06",
@@ -2022,9 +1921,8 @@
           "url": "https://www.youku.com/show_page/id_befe3516b9ca4b0e9141.html",
           "videoId": "XNjU5MDA0NjAwMA==",
           "badge": "VIP",
-          "duration": 166.9,
-          "rule": "每周日更新",
-          "total": 172
+          "duration": null,
+          "rule": "每周日更新"
         },
         {
           "id": "youku-aeeb8b6a61d348a5a088-2026-12-06",
@@ -2054,11 +1952,10 @@
           "weekday": 7,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_acab1ca573f347a4909b.html",
-          "videoId": "XNjU3ODUxMjM5Mg==",
+          "videoId": "XNjU3ODUxMjQwMA==",
           "badge": "逐集限免",
-          "duration": 143.7,
-          "rule": "每周日更新",
-          "total": 1000
+          "duration": null,
+          "rule": "每周日更新"
         },
         {
           "id": "youku-dcab78b14d5e43369919-2026-12-06",
@@ -2081,14 +1978,14 @@
           "id": "youku-fdca5177ae604c66bdb8-2026-11-30-pred",
           "platform": "youku",
           "title": "一斩苍穹",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/88a2048794f0441b8eabdfd9231cef7d.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/f06739221b944723901079443134db76.webp.jpg",
           "episode": "第21话",
           "updateTime": "10:00",
           "date": "2026-12-07",
           "weekday": 1,
           "svip": true,
           "url": "https://www.youku.com/show_page/id_fdca5177ae604c66bdb8.html",
-          "videoId": "XNjU0MTY1NjIwMA==",
+          "videoId": "XNjU3NDc0MDg2OA==",
           "badge": "独播",
           "duration": 1491.6,
           "rule": "每周一、二更新",
@@ -2297,7 +2194,7 @@
           "id": "youku-babb02b2839847ff901c-2026-11-30-pred",
           "platform": "youku",
           "title": "一具枯骨，逆天修成仙",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/384181d485a94bbc8a8e7f14007480ed.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/9b9678579ef0458492fd731c613e587d.webp.jpg",
           "episode": "第982话",
           "updateTime": "10:00",
           "date": "2026-12-07",
@@ -2322,7 +2219,7 @@
           "weekday": 1,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_ebadea91856e40a4abc3.html",
-          "videoId": "XNjU1NDg1NTk2OA==",
+          "videoId": "XNjU0NTkxMjIwNA==",
           "badge": "逐集限免",
           "duration": 331.07,
           "rule": "每周一更新",
@@ -2351,7 +2248,7 @@
           "id": "youku-dcfc646c60664dab978b-2026-12-01-pred",
           "platform": "youku",
           "title": "邪魔墨然",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff3e690018fa4701a4dbf23f04a2ef71.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff1070d546394d7e8b320ccabde92334.webp.jpg",
           "episode": "第90话",
           "updateTime": "10:00",
           "date": "2026-12-08",
@@ -2592,7 +2489,7 @@
           "weekday": 3,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_dbccb2a12e0346a4ba80.html",
-          "videoId": "XNjU2NDU0NDYwMA==",
+          "videoId": "XNjU2NDU0NDYwOA==",
           "badge": "VIP",
           "duration": 143.33,
           "rule": "每周三、四更新",
@@ -2718,7 +2615,7 @@
           "weekday": 3,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cdab226ab6764c6aafeb.html",
-          "videoId": "XNjU4Mjc4NDk0MA==",
+          "videoId": "XNjU4Mjc4MjE1Mg==",
           "badge": "VIP",
           "duration": 265.47,
           "rule": "每周三、四更新",
@@ -2772,29 +2669,11 @@
           "weekday": 3,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cebbaa0b238a4067898a.html",
-          "videoId": "XNjU3MTgwODYwMA==",
+          "videoId": "XNjU4MTM4MTc4OA==",
           "badge": "VIP",
           "duration": 141.83,
           "rule": "每周三更新",
           "total": 475,
-          "predicted": true
-        },
-        {
-          "id": "youku-bebd79f97fd94cbabf79-2026-12-02-pred",
-          "platform": "youku",
-          "title": "永夜苟神：十万住户供我发育",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/7036f1b3ce5c4a2cbddbcef42ca301b5.webp.jpg",
-          "episode": "第414话",
-          "updateTime": "10:00",
-          "date": "2026-12-09",
-          "weekday": 3,
-          "svip": false,
-          "url": "https://www.youku.com/show_page/id_bebd79f97fd94cbabf79.html",
-          "videoId": "XNjU5MDcxNjA2OA==",
-          "badge": "VIP",
-          "duration": 90.37,
-          "rule": "每周三更新",
-          "total": 803,
           "predicted": true
         },
         {
@@ -2844,18 +2723,17 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_eabedc9465724a09b03d.html",
-          "videoId": "XNjU2Mjk4ODM4NA==",
+          "videoId": "XNjU1Mzg4OTYxNg==",
           "badge": "独播",
-          "duration": 1401.6,
+          "duration": null,
           "rule": "每周四更新",
-          "total": 25,
           "predicted": true
         },
         {
           "id": "youku-bcfc6821cef74fa9ab12-2026-12-03-pred",
           "platform": "youku",
           "title": "鬼甲钟馗",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/751c5c38a23248758992c55e214396cb.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/a040309baaa24add95c5d4eeec3a2ef3.webp.jpg",
           "episode": "42话全",
           "updateTime": "10:00",
           "date": "2026-12-10",
@@ -2864,26 +2742,24 @@
           "url": "https://www.youku.com/show_page/id_bcfc6821cef74fa9ab12.html",
           "videoId": "XNjU3MjA5NDIxNg==",
           "badge": "独播",
-          "duration": 539,
-          "total": 42,
+          "duration": null,
           "predicted": true
         },
         {
           "id": "youku-afbe218f2b834b8698e7-2026-12-03-pred",
           "platform": "youku",
           "title": "轩辕小豆之山海奇缘",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/6ffa084aeb7449a5b81fdc4825a5b821.webp.png",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/7ef0515c8883491db1fcece4ae4a7fce.webp.png",
           "episode": "第86话",
           "updateTime": "10:00",
           "date": "2026-12-10",
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_afbe218f2b834b8698e7.html",
-          "videoId": "XNjQ1OTA2MDM4MA==",
+          "videoId": "XNjUzODU4OTQ5Ng==",
           "badge": "逐集限免",
-          "duration": 193.84,
+          "duration": null,
           "rule": "每周四更新",
-          "total": 90,
           "predicted": true
         },
         {
@@ -2917,9 +2793,8 @@
           "url": "https://www.youku.com/show_page/id_cfafa6177322422a8a82.html",
           "videoId": "XNjU5NjYyMzY2OA==",
           "badge": null,
-          "duration": 241.87,
+          "duration": null,
           "rule": "每周四更新",
-          "total": 1116,
           "predicted": true
         },
         {
@@ -2987,47 +2862,11 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_dbccb2a12e0346a4ba80.html",
-          "videoId": "XNjU2NDU0NDYwMA==",
+          "videoId": "XNjU2NDU0NDYwOA==",
           "badge": "VIP",
           "duration": 143.33,
           "rule": "每周三、四更新",
           "total": 1521,
-          "predicted": true
-        },
-        {
-          "id": "youku-edcc6fc1fa6f4e3fa8db-2026-12-03-pred",
-          "platform": "youku",
-          "title": "重生换亲成团宠！天降福妹旺家门",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/4aaf326147844fc18360ba608b52ff2f.webp.jpg",
-          "episode": "第25话",
-          "updateTime": "10:00",
-          "date": "2026-12-10",
-          "weekday": 4,
-          "svip": false,
-          "url": "https://www.youku.com/show_page/id_edcc6fc1fa6f4e3fa8db.html",
-          "videoId": "XNjU4MTQ5NjE2NA==",
-          "badge": null,
-          "duration": 126.3,
-          "rule": "每周四更新",
-          "total": 204,
-          "predicted": true
-        },
-        {
-          "id": "youku-ceecc0c37d9e48738ac8-2026-12-03-pred",
-          "platform": "youku",
-          "title": "无限白粥，朕可是忠臣啊",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/4b8bd63e68994708855b55be58905f1b.webp.jpg",
-          "episode": "第51话",
-          "updateTime": "10:00",
-          "date": "2026-12-10",
-          "weekday": 4,
-          "svip": false,
-          "url": "https://www.youku.com/show_page/id_ceecc0c37d9e48738ac8.html",
-          "videoId": "XNjU4MzM1OTA2MA==",
-          "badge": null,
-          "duration": 190.3,
-          "rule": "每周四更新",
-          "total": 1000,
           "predicted": true
         },
         {
@@ -3043,9 +2882,8 @@
           "url": "https://www.youku.com/show_page/id_ecfd53434fc6421e8588.html",
           "videoId": "XNjU5MDcxMTY0MA==",
           "badge": "逐集限免",
-          "duration": 172.77,
+          "duration": null,
           "rule": "每周四、五、六更新",
-          "total": 126,
           "predicted": true
         },
         {
@@ -3059,11 +2897,10 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cedaacfc4f954ec18bf9.html",
-          "videoId": "XNjU3ODI4OTI0NA==",
+          "videoId": "XNjU3ODI5MzY5Mg==",
           "badge": "VIP",
-          "duration": 173.6,
+          "duration": null,
           "rule": "每周四、五更新",
-          "total": 2089,
           "predicted": true
         },
         {
@@ -3077,11 +2914,10 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_beaf7e5816bf441798c3.html",
-          "videoId": "XNjU3MzQ0MzU0OA==",
+          "videoId": "XNjU4MzA3NjEyNA==",
           "badge": "VIP",
-          "duration": 206.5,
+          "duration": null,
           "rule": "每周四、五更新",
-          "total": 1643,
           "predicted": true
         },
         {
@@ -3095,7 +2931,7 @@
           "weekday": 4,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cdab226ab6764c6aafeb.html",
-          "videoId": "XNjU4Mjc4NDk0MA==",
+          "videoId": "XNjU4Mjc4MjE1Mg==",
           "badge": "VIP",
           "duration": 265.47,
           "rule": "每周三、四更新",
@@ -3106,25 +2942,24 @@
           "id": "youku-adaec02f09f9469ab8d8-2026-12-04-pred",
           "platform": "youku",
           "title": "沧元图",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/9f3068bcedb646639a32e1e7f4b444b7.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/9e39ceacb9ce426099e61fbaf4981bc1.webp.jpg",
           "episode": "第106话",
           "updateTime": "10:00",
           "date": "2026-12-11",
           "weekday": 5,
           "svip": true,
           "url": "https://www.youku.com/show_page/id_adaec02f09f9469ab8d8.html",
-          "videoId": "XNjUyOTcxMzAyNA==",
+          "videoId": "XNjUxOTI0OTk0OA==",
           "badge": "独播",
-          "duration": 1415.56,
+          "duration": null,
           "rule": "每周五、六更新",
-          "total": 129,
           "predicted": true
         },
         {
           "id": "youku-dcfc646c60664dab978b-2026-12-04-pred",
           "platform": "youku",
           "title": "邪魔墨然",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff3e690018fa4701a4dbf23f04a2ef71.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff1070d546394d7e8b320ccabde92334.webp.jpg",
           "episode": "第90话",
           "updateTime": "10:00",
           "date": "2026-12-11",
@@ -3142,7 +2977,7 @@
           "id": "youku-bcfc6821cef74fa9ab12-2026-12-04-pred",
           "platform": "youku",
           "title": "鬼甲钟馗",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/751c5c38a23248758992c55e214396cb.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/a040309baaa24add95c5d4eeec3a2ef3.webp.jpg",
           "episode": "42话全",
           "updateTime": "10:00",
           "date": "2026-12-11",
@@ -3151,8 +2986,7 @@
           "url": "https://www.youku.com/show_page/id_bcfc6821cef74fa9ab12.html",
           "videoId": "XNjU3MjA5NDIxNg==",
           "badge": "独播",
-          "duration": 539,
-          "total": 42,
+          "duration": null,
           "predicted": true
         },
         {
@@ -3166,11 +3000,10 @@
           "weekday": 5,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_abeebfa336a443f48d2d.html",
-          "videoId": "XNjU1ODI0MjczNg==",
+          "videoId": "XNjU1ODI0NDA1Mg==",
           "badge": "VIP",
-          "duration": 179.5,
+          "duration": null,
           "rule": "每周五、日更新",
-          "total": 1687,
           "predicted": true
         },
         {
@@ -3204,9 +3037,8 @@
           "url": "https://www.youku.com/show_page/id_ecfd53434fc6421e8588.html",
           "videoId": "XNjU5MDcxMTY0MA==",
           "badge": "逐集限免",
-          "duration": 172.77,
+          "duration": null,
           "rule": "每周四、五、六更新",
-          "total": 126,
           "predicted": true
         },
         {
@@ -3240,9 +3072,8 @@
           "url": "https://www.youku.com/show_page/id_dedeb60970b348c69824.html",
           "videoId": "XNjU4MTMwNTczMg==",
           "badge": null,
-          "duration": 211.6,
+          "duration": null,
           "rule": "每周五更新",
-          "total": 30,
           "predicted": true
         },
         {
@@ -3258,9 +3089,8 @@
           "url": "https://www.youku.com/show_page/id_dffcad28a93c47a7b6e6.html",
           "videoId": "XNjU4OTM5MjE5Ng==",
           "badge": "首播",
-          "duration": 188.46,
+          "duration": null,
           "rule": "每周五更新",
-          "total": 100,
           "predicted": true
         },
         {
@@ -3276,9 +3106,8 @@
           "url": "https://www.youku.com/show_page/id_bdeac7dabc734cc48aeb.html",
           "videoId": "XNjU4MzcwNzk1Ng==",
           "badge": null,
-          "duration": 163.53,
+          "duration": null,
           "rule": "每周五更新",
-          "total": 1068,
           "predicted": true
         },
         {
@@ -3294,9 +3123,8 @@
           "url": "https://www.youku.com/show_page/id_bfddef2bb2f046e5ae01.html",
           "videoId": "XNjU5Njk2MTE4MA==",
           "badge": null,
-          "duration": 98.87,
+          "duration": null,
           "rule": "每周五更新",
-          "total": 956,
           "predicted": true
         },
         {
@@ -3312,9 +3140,8 @@
           "url": "https://www.youku.com/show_page/id_dfcced3cc2af4d948aea.html",
           "videoId": "XNjU5Mjk5MTI5Mg==",
           "badge": "VIP",
-          "duration": 123.47,
+          "duration": null,
           "rule": "每周五更新",
-          "total": 1090,
           "predicted": true
         },
         {
@@ -3328,11 +3155,10 @@
           "weekday": 5,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cedaacfc4f954ec18bf9.html",
-          "videoId": "XNjU3ODI4OTI0NA==",
+          "videoId": "XNjU3ODI5MzY5Mg==",
           "badge": "VIP",
-          "duration": 173.6,
+          "duration": null,
           "rule": "每周四、五更新",
-          "total": 2089,
           "predicted": true
         },
         {
@@ -3346,11 +3172,10 @@
           "weekday": 5,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_beaf7e5816bf441798c3.html",
-          "videoId": "XNjU3MzQ0MzU0OA==",
+          "videoId": "XNjU4MzA3NjEyNA==",
           "badge": "VIP",
-          "duration": 206.5,
+          "duration": null,
           "rule": "每周四、五更新",
-          "total": 1643,
           "predicted": true
         },
         {
@@ -3366,9 +3191,8 @@
           "url": "https://www.youku.com/show_page/id_ebbc85b6c57d404792f9.html",
           "videoId": "XNjUzNzMwNDY5Ng==",
           "badge": "逐集限免",
-          "duration": 841.96,
+          "duration": null,
           "rule": "每周五更新",
-          "total": 220,
           "predicted": true
         },
         {
@@ -3382,11 +3206,10 @@
           "weekday": 6,
           "svip": true,
           "url": "https://www.youku.com/show_page/id_caab6ed59a5547a78fb1.html",
-          "videoId": "XNjUyNTI0MjA5Ng==",
+          "videoId": "XNjQ5MDI4NzcxMg==",
           "badge": "独播",
-          "duration": 1612.88,
+          "duration": null,
           "rule": "每周六、日更新",
-          "total": 78,
           "predicted": true
         },
         {
@@ -3402,9 +3225,8 @@
           "url": "https://www.youku.com/show_page/id_bcdc453da8d448fcade7.html",
           "videoId": "XNjU4MTk1MzIxMg==",
           "badge": "逐集限免",
-          "duration": 528.83,
+          "duration": null,
           "rule": "每周六、日更新",
-          "total": 21,
           "predicted": true
         },
         {
@@ -3420,9 +3242,8 @@
           "url": "https://www.youku.com/show_page/id_eebee0c071bc4933adff.html",
           "videoId": "XNjU2MDAxMjA1Mg==",
           "badge": "逐集限免",
-          "duration": 522.33,
+          "duration": null,
           "rule": "每周六、日更新",
-          "total": 40,
           "predicted": true
         },
         {
@@ -3436,11 +3257,10 @@
           "weekday": 6,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_fabf217080064c44a086.html",
-          "videoId": "XNjQ1MDQxNDIwMA==",
+          "videoId": "XNjQ0ODYyMjkyOA==",
           "badge": "VIP",
-          "duration": 185.92,
+          "duration": null,
           "rule": "每周六更新",
-          "total": 180,
           "predicted": true
         },
         {
@@ -3456,9 +3276,8 @@
           "url": "https://www.youku.com/show_page/id_cdcbc18a91b74e4a925f.html",
           "videoId": "XNjU1NzU0MjAzNg==",
           "badge": "VIP",
-          "duration": 254.56,
+          "duration": null,
           "rule": "每周六更新",
-          "total": 32,
           "predicted": true
         },
         {
@@ -3474,9 +3293,8 @@
           "url": "https://www.youku.com/show_page/id_acbb4ce441d1436bb010.html",
           "videoId": "XNjU5Nzc4NjU0MA==",
           "badge": null,
-          "duration": 140.71,
+          "duration": null,
           "rule": "每周六更新",
-          "total": 308,
           "predicted": true
         },
         {
@@ -3510,9 +3328,8 @@
           "url": "https://www.youku.com/show_page/id_ecfd53434fc6421e8588.html",
           "videoId": "XNjU5MDcxMTY0MA==",
           "badge": "逐集限免",
-          "duration": 172.77,
+          "duration": null,
           "rule": "每周四、五、六更新",
-          "total": 126,
           "predicted": true
         },
         {
@@ -3552,24 +3369,6 @@
           "predicted": true
         },
         {
-          "id": "youku-bced6d2d74fb43fcbe7e-2026-12-05-pred",
-          "platform": "youku",
-          "title": "穿成悍女嫁渔夫，赶海致富旺渔村",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/4a4f39dfe9a849378645cbf013d39719.webp.jpg",
-          "episode": "第143话",
-          "updateTime": "10:00",
-          "date": "2026-12-12",
-          "weekday": 6,
-          "svip": false,
-          "url": "https://www.youku.com/show_page/id_bced6d2d74fb43fcbe7e.html",
-          "videoId": "XNjU4NDM2MjAyOA==",
-          "badge": null,
-          "duration": 86.43,
-          "rule": "每周六更新",
-          "total": 672,
-          "predicted": true
-        },
-        {
           "id": "youku-dddbb19fbbed47b49ab1-2026-12-05-pred",
           "platform": "youku",
           "title": "凡人百世书",
@@ -3580,11 +3379,10 @@
           "weekday": 6,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_dddbb19fbbed47b49ab1.html",
-          "videoId": "XNjU5MzkyNzUyNA==",
+          "videoId": "XNjU5MzkyNzU0NA==",
           "badge": null,
-          "duration": 122.77,
+          "duration": null,
           "rule": "每周六更新",
-          "total": 911,
           "predicted": true
         },
         {
@@ -3598,9 +3396,9 @@
           "weekday": 6,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_cc003400962411de83b1.html",
-          "videoId": "XNjQ1NTEwNjg3Ng==",
+          "videoId": "XNjQwMzQ3MTMyOA==",
           "badge": "VIP",
-          "duration": 1493.04,
+          "duration": null,
           "rule": "每周六更新",
           "predicted": true
         },
@@ -3617,16 +3415,15 @@
           "url": "https://www.youku.com/show_page/id_bcdc453da8d448fcade7.html",
           "videoId": "XNjU4MTk1MzIxMg==",
           "badge": "逐集限免",
-          "duration": 528.83,
+          "duration": null,
           "rule": "每周六、日更新",
-          "total": 21,
           "predicted": true
         },
         {
           "id": "youku-dcfc646c60664dab978b-2026-12-06-pred",
           "platform": "youku",
           "title": "邪魔墨然",
-          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff3e690018fa4701a4dbf23f04a2ef71.webp.jpg",
+          "poster": "https://liangcang-material.alicdn.com/prod/upload/ff1070d546394d7e8b320ccabde92334.webp.jpg",
           "episode": "第90话",
           "updateTime": "10:00",
           "date": "2026-12-13",
@@ -3671,9 +3468,8 @@
           "url": "https://www.youku.com/show_page/id_eebee0c071bc4933adff.html",
           "videoId": "XNjU2MDAxMjA1Mg==",
           "badge": "逐集限免",
-          "duration": 522.33,
+          "duration": null,
           "rule": "每周六、日更新",
-          "total": 40,
           "predicted": true
         },
         {
@@ -3687,11 +3483,10 @@
           "weekday": 7,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_abeebfa336a443f48d2d.html",
-          "videoId": "XNjU1ODI0MjczNg==",
+          "videoId": "XNjU1ODI0NDA1Mg==",
           "badge": "VIP",
-          "duration": 179.5,
+          "duration": null,
           "rule": "每周五、日更新",
-          "total": 1687,
           "predicted": true
         },
         {
@@ -3743,9 +3538,8 @@
           "url": "https://www.youku.com/show_page/id_aeab51c3589a4018b21b.html",
           "videoId": "XNjU4ODkyNTYwMA==",
           "badge": null,
-          "duration": 130.6,
+          "duration": null,
           "rule": "每周日更新",
-          "total": 83,
           "predicted": true
         },
         {
@@ -3761,9 +3555,8 @@
           "url": "https://www.youku.com/show_page/id_ddfd1516c4834a5985c1.html",
           "videoId": "XNjU5ODY0MTAwOA==",
           "badge": null,
-          "duration": 134.23,
+          "duration": null,
           "rule": "每周日更新",
-          "total": 1582,
           "predicted": true
         },
         {
@@ -3779,9 +3572,8 @@
           "url": "https://www.youku.com/show_page/id_bdaa3faaf0cb4a199674.html",
           "videoId": "XNjU5NDUyMjg4OA==",
           "badge": null,
-          "duration": 107.2,
+          "duration": null,
           "rule": "每周日更新",
-          "total": 542,
           "predicted": true
         },
         {
@@ -3797,9 +3589,8 @@
           "url": "https://www.youku.com/show_page/id_befe3516b9ca4b0e9141.html",
           "videoId": "XNjU5MDA0NjAwMA==",
           "badge": "VIP",
-          "duration": 166.9,
+          "duration": null,
           "rule": "每周日更新",
-          "total": 172,
           "predicted": true
         },
         {
@@ -3831,11 +3622,10 @@
           "weekday": 7,
           "svip": false,
           "url": "https://www.youku.com/show_page/id_acab1ca573f347a4909b.html",
-          "videoId": "XNjU3ODUxMjM5Mg==",
+          "videoId": "XNjU3ODUxMjQwMA==",
           "badge": "逐集限免",
-          "duration": 143.7,
+          "duration": null,
           "rule": "每周日更新",
-          "total": 1000,
           "predicted": true
         },
         {
@@ -3857,11 +3647,14 @@
           "predicted": true
         }
       ],
-      "error": "超时（>240s）",
-      "fetchedAt": "2026-12-03T15:54:14.144Z",
+      "fetchedAt": "2026-12-03T16:13:21.114Z",
       "warnings": [
-        "已保留 75 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
-        "已生成下周预计排期 99 条（本周未完结条目 +7 天推导，前端标「预计」）"
+        "已保留 46 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
+        "40 条时长无法确认已保留（平台未提供内联时长）",
+        "已按豆瓣判据排除 4 条疑似 AI 短剧（时长缺失/过短且豆瓣条目暂无评分）",
+        "8 条时长缺失条目豆瓣未精确命中，已保留（避免别名/收录差异误伤）",
+        "22 条时长缺失条目超出豆瓣查询配额，已保留",
+        "已生成下周预计排期 95 条（本周未完结条目 +7 天推导，前端标「预计」）"
       ]
     },
     {
@@ -5471,7 +5264,7 @@
           "predicted": true
         }
       ],
-      "fetchedAt": "2026-12-03T16:05:50.583Z",
+      "fetchedAt": "2026-12-03T16:14:29.637Z",
       "warnings": [
         "已保留 2 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
         "已生成下周预计排期 47 条（本周未完结条目 +7 天推导，前端标「预计」）",
@@ -5625,6 +5418,24 @@
           "rule": "每日更新",
           "duration": 174,
           "total": 16
+        },
+        {
+          "id": "iqiyi-2026-12-01-万人嫌我转修无情道",
+          "platform": "iqiyi",
+          "title": "万人嫌我转修无情道",
+          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
+          "episode": "第14集",
+          "updateTime": "11:00",
+          "date": "2026-12-01",
+          "weekday": 2,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
+          "badge": null,
+          "albumId": "6911160131714801",
+          "tvId": "8298104885931700",
+          "rule": "每周二、四、六更新",
+          "duration": 786,
+          "total": 15
         },
         {
           "id": "iqiyi-2026-12-01-异世界战纪",
@@ -5859,6 +5670,24 @@
           "rule": "每周一、四、五、六、日更新",
           "duration": 190,
           "total": 18
+        },
+        {
+          "id": "iqiyi-2026-12-03-万人嫌我转修无情道",
+          "platform": "iqiyi",
+          "title": "万人嫌我转修无情道",
+          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
+          "episode": "第14集",
+          "updateTime": "11:00",
+          "date": "2026-12-03",
+          "weekday": 4,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
+          "badge": null,
+          "albumId": "6911160131714801",
+          "tvId": "8298104885931700",
+          "rule": "每周二、四、六更新",
+          "duration": 786,
+          "total": 15
         },
         {
           "id": "iqiyi-2026-12-03-雪王来了！",
@@ -6239,6 +6068,60 @@
           "total": 12
         },
         {
+          "id": "iqiyi-2026-12-05-万人嫌我转修无情道",
+          "platform": "iqiyi",
+          "title": "万人嫌我转修无情道",
+          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
+          "episode": "第14集",
+          "updateTime": "11:00",
+          "date": "2026-12-05",
+          "weekday": 6,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
+          "badge": null,
+          "albumId": "6911160131714801",
+          "tvId": "8298104885931700",
+          "rule": "每周二、四、六更新",
+          "duration": 786,
+          "total": 15
+        },
+        {
+          "id": "iqiyi-2026-12-05-名侦探柯南",
+          "platform": "iqiyi",
+          "title": "名侦探柯南",
+          "poster": "https://pic8.iqiyipic.com/image/20241024/90/03/a_100006957_m_601_m76_318_424.avif",
+          "episode": "第1281集",
+          "updateTime": "15:30",
+          "date": "2026-12-05",
+          "weekday": 6,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_19rrnaxilc.html",
+          "badge": null,
+          "albumId": "202134201",
+          "tvId": "302725300",
+          "rule": "每周六更新",
+          "duration": 1497,
+          "total": 1281
+        },
+        {
+          "id": "iqiyi-2026-12-05-名侦探柯南 普通话",
+          "platform": "iqiyi",
+          "title": "名侦探柯南 普通话",
+          "poster": "https://pic7.iqiyipic.com/image/20260206/82/3b/a_50167419_m_601_m97_318_424.avif",
+          "episode": "第1281集",
+          "updateTime": "15:33",
+          "date": "2026-12-05",
+          "weekday": 6,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_19rrjzffvk.html",
+          "badge": null,
+          "albumId": "106741901",
+          "tvId": "108648400",
+          "rule": "每周六更新",
+          "duration": 1497,
+          "total": 1281
+        },
+        {
           "id": "iqiyi-2026-12-05-异世界战纪",
           "platform": "iqiyi",
           "title": "异世界战纪",
@@ -6571,6 +6454,25 @@
           "predicted": true
         },
         {
+          "id": "iqiyi-2026-12-01-万人嫌我转修无情道-pred",
+          "platform": "iqiyi",
+          "title": "万人嫌我转修无情道",
+          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
+          "episode": "第15集",
+          "updateTime": "11:00",
+          "date": "2026-12-08",
+          "weekday": 2,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
+          "badge": null,
+          "albumId": "6911160131714801",
+          "tvId": "8298104885931700",
+          "rule": "每周二、四、六更新",
+          "duration": 786,
+          "total": 15,
+          "predicted": true
+        },
+        {
           "id": "iqiyi-2026-12-01-异世界战纪-pred",
           "platform": "iqiyi",
           "title": "异世界战纪",
@@ -6815,6 +6717,25 @@
           "rule": "每周一、四、五、六、日更新",
           "duration": 190,
           "total": 18,
+          "predicted": true
+        },
+        {
+          "id": "iqiyi-2026-12-03-万人嫌我转修无情道-pred",
+          "platform": "iqiyi",
+          "title": "万人嫌我转修无情道",
+          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
+          "episode": "第15集",
+          "updateTime": "11:00",
+          "date": "2026-12-10",
+          "weekday": 4,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
+          "badge": null,
+          "albumId": "6911160131714801",
+          "tvId": "8298104885931700",
+          "rule": "每周二、四、六更新",
+          "duration": 786,
+          "total": 15,
           "predicted": true
         },
         {
@@ -7198,6 +7119,63 @@
           "predicted": true
         },
         {
+          "id": "iqiyi-2026-12-05-万人嫌我转修无情道-pred",
+          "platform": "iqiyi",
+          "title": "万人嫌我转修无情道",
+          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
+          "episode": "第15集",
+          "updateTime": "11:00",
+          "date": "2026-12-12",
+          "weekday": 6,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
+          "badge": null,
+          "albumId": "6911160131714801",
+          "tvId": "8298104885931700",
+          "rule": "每周二、四、六更新",
+          "duration": 786,
+          "total": 15,
+          "predicted": true
+        },
+        {
+          "id": "iqiyi-2026-12-05-名侦探柯南-pred",
+          "platform": "iqiyi",
+          "title": "名侦探柯南",
+          "poster": "https://pic8.iqiyipic.com/image/20241024/90/03/a_100006957_m_601_m76_318_424.avif",
+          "episode": "第1282集",
+          "updateTime": "15:30",
+          "date": "2026-12-12",
+          "weekday": 6,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_19rrnaxilc.html",
+          "badge": null,
+          "albumId": "202134201",
+          "tvId": "302725300",
+          "rule": "每周六更新",
+          "duration": 1497,
+          "total": 1281,
+          "predicted": true
+        },
+        {
+          "id": "iqiyi-2026-12-05-名侦探柯南 普通话-pred",
+          "platform": "iqiyi",
+          "title": "名侦探柯南 普通话",
+          "poster": "https://pic7.iqiyipic.com/image/20260206/82/3b/a_50167419_m_601_m97_318_424.avif",
+          "episode": "第1282集",
+          "updateTime": "15:33",
+          "date": "2026-12-12",
+          "weekday": 6,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_19rrjzffvk.html",
+          "badge": null,
+          "albumId": "106741901",
+          "tvId": "108648400",
+          "rule": "每周六更新",
+          "duration": 1497,
+          "total": 1281,
+          "predicted": true
+        },
+        {
           "id": "iqiyi-2026-12-05-异世界战纪-pred",
           "platform": "iqiyi",
           "title": "异世界战纪",
@@ -7388,10 +7366,13 @@
           "predicted": true
         }
       ],
-      "fetchedAt": "2026-12-03T16:06:29.436Z",
+      "fetchedAt": "2026-12-03T16:14:52.676Z",
       "warnings": [
+        "内容类型排除（动态漫/AI动漫/泡面番）：全民诡异：开局掌握零元购 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：末世钞能力者 动态漫画",
+        "内容类型排除（动态漫/AI动漫/泡面番）：斗罗大陆5重生唐三 动态漫画",
+        "内容类型排除（动态漫/AI动漫/泡面番）：全民诡异：开局掌握零元购 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：神级奸商：全服求我别薅了 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
@@ -7401,11 +7382,13 @@
         "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：神级奸商：全服求我别薅了 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：我真没想重生啊 动态漫画",
+        "内容类型排除（动态漫/AI动漫/泡面番）：斗罗大陆3龙王传说 动态漫画 合集",
+        "内容类型排除（动态漫/AI动漫/泡面番）：只有我能用召唤术 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：我真没想重生啊 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
         "已保留 29 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
-        "已排除 13 条动态漫/AI动漫/泡面番条目",
-        "已生成下周预计排期 51 条（本周未完结条目 +7 天推导，前端标「预计」）",
+        "已排除 18 条动态漫/AI动漫/泡面番条目",
+        "已生成下周预计排期 56 条（本周未完结条目 +7 天推导，前端标「预计」）",
         "1 条剧集已完结，不生成下周排期"
       ]
     }

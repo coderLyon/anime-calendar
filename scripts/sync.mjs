@@ -215,10 +215,30 @@ async function main() {
   for (const p of PLATFORMS) {
     try {
       const timeoutMs = PLATFORM_TIMEOUT_MS[p.platform] ?? PLATFORM_TIMEOUT_MS.default;
+      // 部分结果登记：抓取器拿到完整基础数据后立即回报（当前仅优酷使用）。
+      // 平台超时是很可能发生的（反爬/慢网络），此时若整份丢弃并回退旧快照，
+      // 会把「已经抓到的本周新数据」换成「几天前的旧数据」，反而更差。
+      let partial = null;
       const result = await Promise.race([
-        p.scrape({ fetchLimit: FETCH_LIMIT[p.platform] ?? FETCH_LIMIT.default, log: (m) => console.log(`[${p.platform}] ${m}`) }),
+        p.scrape({
+          fetchLimit: FETCH_LIMIT[p.platform] ?? FETCH_LIMIT.default,
+          log: (m) => console.log(`[${p.platform}] ${m}`),
+          onPartial: (r) => {
+            partial = r;
+          },
+        }),
         new Promise((_, reject) => setTimeout(() => reject(new Error(`超时（>${timeoutMs / 1000}s）`)), timeoutMs)),
-      ]);
+      ]).catch((err) => {
+        if (partial && partial.items?.length) {
+          console.warn(`[${p.platform}] ${err.message}，但已拿到 ${partial.items.length} 条基础数据，保留部分结果`);
+          partial.error = null;
+          partial.warnings = (partial.warnings ?? []).concat([
+            `${err.message}：本次仅完成基础抓取，时长/总集数可能缺失`,
+          ]);
+          return partial;
+        }
+        throw err;
+      });
       result.warnings = Array.isArray(result.warnings) ? result.warnings : [];
       result.items = cleanDuration(result.items, result.warnings);
       result.items = keepCurrentWeek(result.items, result.warnings);
