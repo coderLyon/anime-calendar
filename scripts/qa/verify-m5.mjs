@@ -40,11 +40,22 @@ await page.locator(".week-nav button", { hasText: "回到本周" }).click();
 await page.waitForTimeout(300);
 check("本周态显示「本周」标签且无回到本周按钮", (await page.locator(".week-nav .tag", { hasText: "本周" }).count()) === 1 && (await page.locator(".week-nav button", { hasText: "回到本周" }).count()) === 0);
 
-// 历史周（-2）：归档尚未覆盖的更早周应显示空态说明
+// 历史周（-1/-2）：归档已有数据，应渲染出卡片而非空白
+// （修复前 WeekdayBoard 内部固定调 itemsOn()，历史周恒为空，此断言可防复发）
 await page.locator(".week-nav .nav-btn").nth(0).click();
-await page.waitForTimeout(500);
-await page.locator(".week-nav .nav-btn").nth(0).click();
-await page.waitForTimeout(800);
+await page.waitForTimeout(1500);
+const histTag = await page.locator(".week-nav .tag").innerText().catch(() => "");
+const histCards = await page.locator(".card").count();
+check("历史周有归档数据可渲染", histTag.includes("历史") && histCards > 0, `tag=${histTag} cards=${histCards}`);
+
+// 超出归档范围的最早周（-8）：应显示空态说明
+for (let i = 0; i < 7; i++) {
+  const prev = page.locator(".week-nav .nav-btn").nth(0);
+  if (await prev.isDisabled().catch(() => true)) break;
+  await prev.click();
+  await page.waitForTimeout(250);
+}
+await page.waitForTimeout(1500);
 const note = await page.locator(".board-note").innerText().catch(() => "");
 check("历史周空态说明", note.includes("暂无历史归档"), note);
 await page.locator(".week-nav button", { hasText: "回到本周" }).click();

@@ -6,7 +6,7 @@ import { applyFilters, type ItemFilters } from "../lib/filters";
 import { useBlocked } from "../store/blocked";
 import { useFollows } from "../store/follows";
 import { TODAY } from "../store/data";
-import type { Mode, PlatformFilter } from "../types";
+import type { AnimeItem, Mode, PlatformFilter } from "../types";
 import { AnimeCard } from "./AnimeCard";
 import { useToast } from "./Toast";
 
@@ -17,11 +17,18 @@ export function WeekdayBoard({
   mode,
   weekStart,
   filters,
+  getItemsForDate,
 }: {
   platform: PlatformFilter;
   mode: Mode;
   weekStart: Date;
   filters: ItemFilters;
+  /**
+   * 取数函数：默认读当前周数据（itemsOn）。
+   * 历史周（weekOffset<0）必须由 HomeView 注入 history.json 的取数逻辑，
+   * 否则历史周永远渲染为空（既有缺陷：historyItemsOn 定义了却未接入看板）。
+   */
+  getItemsForDate?: (date: Date) => AnimeItem[];
 }) {
   const [expanded, setExpanded] = useState<Set<number>>(() => new Set());
   const { isFollowedOn, toggle } = useFollows();
@@ -48,20 +55,23 @@ export function WeekdayBoard({
   const rows = Array.from({ length: 7 }, (_, i) => {
     const date = addDays(weekStart, i);
     const wd = i + 1;
-    const items = mode === "empty" ? [] : applyFilters(itemsOn(date, platform), filters);
+    const source = getItemsForDate ? getItemsForDate(date) : itemsOn(date, platform);
+    const items = mode === "empty" ? [] : applyFilters(source, filters);
     const isToday = sameDay(date, TODAY);
     const isExpanded = expanded.has(wd);
     const visible = items.slice(0, isExpanded ? items.length : MAX_VISIBLE);
     const more = items.length - visible.length;
+    // 注意：moreChip 会被 concat 进卡片数组，必须自带 key，
+    // 否则 React 会对整个周列表发出 "Each child in a list should have a unique key" 警告。
     const moreChip =
       more > 0 ? (
-        <button className="day-more" aria-expanded="false" onClick={() => toggleDay(wd)}>
+        <button key="day-more" className="day-more" aria-expanded="false" onClick={() => toggleDay(wd)}>
           <span>+{more} 部</span>
           <small>查看该日全部更新</small>
           <ChevronDownIcon />
         </button>
       ) : isExpanded ? (
-        <button className="day-more expanded" aria-expanded="true" onClick={() => toggleDay(wd)}>
+        <button key="day-more" className="day-more expanded" aria-expanded="true" onClick={() => toggleDay(wd)}>
           收起 <ChevronUpIcon />
         </button>
       ) : null;

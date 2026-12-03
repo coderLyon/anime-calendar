@@ -184,7 +184,12 @@ export function extendNextWeek(items, warnings) {
   const out = [];
   let predicted = 0;
   let finished = 0;
-  for (const it of items) {
+  // 幂等保护：先丢弃输入中已有的预测条目，再由本次调用统一重新推导。
+  // 历史根因：回退路径复用上次 updates.json 时，输入已含 predicted 条目，
+  // 若只做「跳过」仍会为真实条目重复生成同一天预测，且旧预测会被再次 +7 天
+  // 推导成 `-pred-pred`，导致看板条目成倍膨胀。
+  const real = items.filter((it) => !it.predicted);
+  for (const it of real) {
     if (finishedOf(it)) {
       finished++;
       out.push({ ...it, finished: true });
@@ -233,8 +238,11 @@ async function main() {
     } catch (err) {
       console.error(`[${p.platform}] 抓取失败：${err.message}`);
       const prevRes = prev?.platforms?.find((x) => x.platform === p.platform);
-      // 回退上次成功数据同样走清洗层（动态漫画排除 / 周过滤等保持生效）
-      const fbItems = [...(prevRes?.items ?? [])];
+      // 回退上次成功数据同样走清洗层（动态漫画排除 / 周过滤等保持生效）。
+      // 关键：先剔除上次数据里的「预计」条目——它们是基于更早的真实数据推导出来的，
+      // 直接复用会再次 +7 天推导（历史 bug：产出 -pred-pred 并让看板条目翻倍）。
+      // 回退场景下只保留真实条目，预计排期由本次 extendNextWeek 重新推导。
+      const fbItems = (prevRes?.items ?? []).filter((i) => !i.predicted);
       const fbWarnings = [];
       const cleaned = cleanDuration(fbItems, fbWarnings);
       const kept = keepCurrentWeek(cleaned, fbWarnings);
@@ -243,6 +251,22 @@ async function main() {
       const fbToday = beijingToday();
       if (!kept3.some((i) => i.date === fbToday && !i.predicted)) {
         fbWarnings.push(`警告：今天（${fbToday}）未抓到真实条目（回退数据），请核查星期 tab/日期映射`);
+      }
+      // 回退数据无任何真实条目时，说明上次成功快照已完全过期，输出空集而不是纯预测数据，
+      // 避免前端把「预计」当成真实更新展示（历史 bug：优酷 150 条全部为预测）。
+      const realCount = kept3.filter((i) => !i.predicted).length;
+      if (!realCount) {
+        fbWarnings.push(`回退数据已过期：无本周真实条目，已清空该平台展示（原因：${err.message}）`);
+        platforms.push({
+          platform: p.platform,
+          label: p.label,
+          items: [],
+          error: err.message,
+          fetchedAt: prevRes?.fetchedAt ?? null,
+          warnings: fbWarnings,
+        });
+        console.error(`[${p.platform}] 回退数据无本周真实条目，输出空集`);
+        continue;
       }
       platforms.push({
         platform: p.platform,

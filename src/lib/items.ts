@@ -56,6 +56,22 @@ export function platformCounts(): Record<PlatformFilter, number> {
   return counts;
 }
 
+/**
+ * 从历史归档中取指定周的条目（多周导航用）。
+ * 抽成纯函数便于单测：历史周曾因看板内部固定调 itemsOn() 而恒为空，
+ * 这里集中做「周匹配 + 日期匹配 + 平台过滤」。
+ */
+export function historyItemsFor(
+  hist: { weeks: { weekStart: string; items: AnimeItem[] }[] } | null,
+  weekStartKey: string,
+  dateKey: string,
+  platform: PlatformFilter,
+): AnimeItem[] {
+  const wk = hist?.weeks.find((w) => w.weekStart === weekStartKey);
+  if (!wk) return [];
+  return wk.items.filter((i) => i.date === dateKey && (platform === "all" || i.platform === platform));
+}
+
 /** 按标题找当前周数据的海报（追番列表等未持久化海报的场景使用） */
 export function posterForTitle(title: string): string | undefined {
   const norm = (t: string) => t.replace(/[·．\s:：]/g, "").toLowerCase();

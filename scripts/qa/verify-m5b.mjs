@@ -52,6 +52,19 @@ await page.setViewportSize({ width: 390, height: 844 });
 
 // 1) 同步状态：无文字、有状态圆点
 await page.goto(`${BASE}?p=home`, { waitUntil: "networkidle" });
+/**
+ * 移动视口（<768）下筛选徽章折叠在「筛选」按钮后。
+ * 若筛选列表未展开则先点击展开按钮，保证后续 chip 可交互。
+ */
+async function openFilterChips(p) {
+  const list = p.locator("#filter-chip-list");
+  const visible = await list.isVisible().catch(() => false);
+  if (!visible) {
+    await p.locator(".filter-toggle").click();
+    await p.waitForTimeout(250);
+  }
+}
+
 const syncText = (await page.locator(".sync-status").innerText()).trim();
 check("云同步按钮无文字", syncText === "", syncText || "(空)");
 check("云同步状态圆点已移除（仅图标颜色/首次红点）", (await page.locator(".sync-status .sync-dot").count()) === 0);
@@ -70,6 +83,8 @@ await tabButtons.filter({ hasText: "全部" }).first().click();
 // 当前周限免条目多为短时长（<10 分钟），默认短剧过滤会隐藏它们：先关过滤再验证徽章筛选
 await page.locator(".short-filter .chip").click();
 await page.waitForTimeout(200);
+// 移动视口下筛选徽章默认折叠在「筛选」按钮后（节省首屏高度），先展开再点
+await openFilterChips(page);
 const mianfeiChip = page.locator(".filter-chips .chip", { hasText: "限免" }).first();
 await mianfeiChip.click();
 await page.waitForTimeout(300);
@@ -86,6 +101,7 @@ await page.locator(".short-filter .chip").click();
 await page.waitForTimeout(200);
 
 // 2) 点映筛选命中结局点映
+await openFilterChips(page);
 await page.locator(".filter-chips .chip", { hasText: "点映" }).click();
 await page.waitForTimeout(300);
 const nDianying = Number((await page.locator(".filter-bar .filter-count").innerText()).match(/匹配\s*(\d+)/)?.[1] ?? 0);

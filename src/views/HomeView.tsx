@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ErrorBanner, WarnBanner } from "../components/Banners";
+import { ErrorBanner, StaleBanner, WarnBanner } from "../components/Banners";
 import { EmptyState } from "../components/EmptyState";
 import { FilterChips } from "../components/FilterChips";
 import { MobileBoard } from "../components/MobileBoard";
@@ -12,9 +12,9 @@ import { WeekdayBoard } from "../components/WeekdayBoard";
 import { addDays, dstr, isoWeek, relativeTime, wdOf } from "../lib/date";
 import { applyFilters, type BadgeKey, type ItemFilters } from "../lib/filters";
 import { loadHistoryFile } from "../lib/history";
-import { itemsOn, platformCounts, rawWeekTotal } from "../lib/items";
+import { historyItemsFor, itemsOn, platformCounts, rawWeekTotal } from "../lib/items";
 import { applyShortFilter, useShortFilterVersion } from "../lib/shortFilter";
-import { GENERATED_AT, TODAY, WEEK_START, useDataVersion } from "../store/data";
+import { GENERATED_AT, TODAY, WEEK_START, staleList, useDataVersion } from "../store/data";
 import type { HistoryFile, Mode, Page, PlatformFilter } from "../types";
 
 interface HomeViewProps {
@@ -92,13 +92,13 @@ export function HomeView({ platform, onPlatformChange, mode, onRetry, warn, onWa
   }, []);
 
   const historyItemsOn = (date: Date) => {
-    const ds = dstr(date);
-    const wk = hist?.weeks.find((w) => w.weekStart === dstr(weekStart));
-    const list = wk ? wk.items.filter((i) => i.date === ds && (platform === "all" || i.platform === platform)) : [];
+    const list = historyItemsFor(hist, dstr(weekStart), dstr(date), platform);
     return applyShortFilter(list);
   };
 
   const boardItems = (date: Date) => (weekOffset < 0 ? historyItemsOn(date) : itemsOn(date, platform));
+  // 交给看板组件的取数函数：历史周走归档，本周走实时数据（修复历史周恒为空的缺陷）
+  const boardSource = boardItems;
 
   const matchedTotal = Array.from({ length: 7 }, (_, i) => applyFilters(boardItems(addDays(weekStart, i)), filters).length).reduce((a, b) => a + b, 0);
   const weekMissing = weekOffset < 0 && !!hist && !hist.weeks.some((w) => w.weekStart === dstr(weekStart));
@@ -107,13 +107,20 @@ export function HomeView({ platform, onPlatformChange, mode, onRetry, warn, onWa
   return (
     <>
       {warn ? <WarnBanner onClose={onWarnClose} /> : null}
+      <StaleBanner stale={staleList()} />
       {mode === "error" ? <ErrorBanner onRetry={onRetry} /> : null}
-      <div className="page-head">
-        <div>
+      <div className="page-head page-head-compact">
+        <div className="page-head-main">
           <h1>更新看板</h1>
           <div className="sub">
-            {weekRange} · 第{isoWeek(weekStart)}周 · 数据更新于 {relativeTime(GENERATED_AT)}
-            <span title={updatedAt}>（{updatedAt}）</span> · 数据源：哔哩哔哩 / 腾讯视频 / 优酷 / 爱奇艺
+            <span className="sub-week">{weekRange}</span>
+            <span className="sub-sep"> · </span>
+            第{isoWeek(weekStart)}周
+            <span className="sub-sep"> · </span>
+            <span className="sub-updated" title={updatedAt}>
+              数据更新于 {relativeTime(GENERATED_AT)}
+            </span>
+            <span className="sub-source"> · 数据源：哔哩哔哩 / 腾讯视频 / 优酷 / 爱奇艺</span>
           </div>
           <div className="board-meta">今日高亮 · 共 {rawWeekTotal()} 条更新 · 点击卡片直达最新正剧集</div>
         </div>
@@ -139,8 +146,16 @@ export function HomeView({ platform, onPlatformChange, mode, onRetry, warn, onWa
         </EmptyState>
       ) : (
         <>
-          <WeekdayBoard platform={platform} mode={mode} weekStart={weekStart} filters={filters} />
-          <MobileBoard platform={platform} mode={mode} weekStart={weekStart} filters={filters} day={day} onDayChange={setDay} />
+          <WeekdayBoard platform={platform} mode={mode} weekStart={weekStart} filters={filters} getItemsForDate={boardSource} />
+          <MobileBoard
+            platform={platform}
+            mode={mode}
+            weekStart={weekStart}
+            filters={filters}
+            day={day}
+            onDayChange={setDay}
+            getItemsForDate={boardSource}
+          />
         </>
       )}
     </>

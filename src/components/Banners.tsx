@@ -1,5 +1,37 @@
 import { ErrIcon, WarnIcon } from "../lib/icons";
 
+const PLATFORM_LABEL: Record<string, string> = {
+  bili: "哔哩哔哩",
+  tencent: "腾讯视频",
+  youku: "优酷",
+  iqiyi: "爱奇艺",
+};
+
+/**
+ * 数据陈旧提示。
+ * 单平台抓取失败时同步任务会沿用上次成功快照，此时 generatedAt 仍是最新，
+ * 但该平台数据可能是几天前的。必须显式告知，否则用户会把过期排期当成今天的更新。
+ */
+export function StaleBanner({ stale }: { stale: { platform: string; days: number }[] }) {
+  if (!stale.length) return null;
+  const parts = stale.map((s) => `${PLATFORM_LABEL[s.platform] ?? s.platform}（${s.days} 天前）`);
+  return (
+    // 用 details 折叠：移动端首屏宝贵，过期提示保持一行摘要，需要时再展开
+    <details className="warn-banner stale-banner" role="status" aria-live="polite">
+      <summary className="warn-text">
+        <span className="warn-title">
+          <WarnIcon style={{ width: 14, height: 14, verticalAlign: "-2px", marginRight: 4 }} />
+          部分平台数据已过期
+          <span className="warn-summary-arrow" aria-hidden="true">▾</span>
+        </span>
+      </summary>
+      <span className="warn-body">
+        {parts.join("、")} 抓取失败，当前展示的是上次成功抓取的旧数据，排期可能不是最新的。
+      </span>
+    </details>
+  );
+}
+
 export function WarnBanner({ onClose }: { onClose: () => void }) {
   return (
     <div className="warn-banner" role="status" aria-live="polite">

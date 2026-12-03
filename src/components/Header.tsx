@@ -39,19 +39,36 @@ export function Header({ page, followCount, theme, onNavigate, onToggleTheme, on
         </a>
         <div className="header-actions">
           <SyncStatus />
-          <button className="icon-btn" title={theme === "dark" ? "切换浅色模式" : "切换深色模式"} onClick={onToggleTheme}>
+          <button
+            className="icon-btn"
+            title={theme === "dark" ? "切换浅色模式" : "切换深色模式"}
+            aria-label={theme === "dark" ? "切换浅色模式" : "切换深色模式"}
+            onClick={onToggleTheme}
+          >
             <MoonIcon className="ic-moon" />
             <SunIcon className="ic-sun" />
           </button>
-          <button className="btn ghost" onClick={onRefresh}>
+          <button className="btn ghost" onClick={onRefresh} aria-label="刷新数据" title="刷新数据">
             <RefreshIcon />
             <span className="btn-text">刷新</span>
           </button>
-          <button className={`btn ghost ${page === "calendar" ? "active-nav" : ""}`} onClick={() => onNavigate("calendar")}>
+          <button
+            className={`btn ghost ${page === "calendar" ? "active-nav" : ""}`}
+            onClick={() => onNavigate("calendar")}
+            aria-label="打开追番日历"
+            aria-current={page === "calendar" ? "page" : undefined}
+            title="追番日历"
+          >
             <CalendarIcon />
             <span className="btn-text">追番日历</span>
           </button>
-          <button className="btn primary-soft" onClick={() => onNavigate("follow")}>
+          <button
+            className="btn primary-soft"
+            onClick={() => onNavigate("follow")}
+            aria-label={`打开追番列表，共 ${followCount} 部`}
+            aria-current={page === "follow" ? "page" : undefined}
+            title="追番列表"
+          >
             <StarIcon className="star-fill" />
             <span className="btn-text">追番</span>
             <span className="count-pill">{followCount}</span>

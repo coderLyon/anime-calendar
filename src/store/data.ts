@@ -4,7 +4,52 @@ import { addDays } from "../lib/date";
 import { useEffect, useState } from "react";
 import type { AnimeItem } from "../types";
 
-const rawUpdates = updates as { generatedAt?: string; platforms?: { items?: AnimeItem[] }[] };
+type RawPlatform = { platform?: string; items?: AnimeItem[]; fetchedAt?: string | null; error?: string | null };
+const rawUpdates = updates as { generatedAt?: string; platforms?: RawPlatform[] };
+
+/**
+ * 单平台数据新鲜度。
+ * 关键：generatedAt 是同步任务的运行时间，但某个平台抓取失败时会沿用上次成功快照
+ * （fetchedAt 停留在更早时间）。只看 generatedAt 会把「13 天前的优酷数据」显示成
+ * 「数据更新于 1 天前」，属于误导性新鲜度。这里按平台记录真实抓取时间。
+ */
+export interface PlatformFreshness {
+  fetchedAt: string | null;
+  /** 该平台本次同步是否失败（沿用旧快照） */
+  stale: boolean;
+  error: string | null;
+}
+
+function buildFreshness(): Record<string, PlatformFreshness> {
+  const out: Record<string, PlatformFreshness> = {};
+  for (const p of rawUpdates.platforms ?? []) {
+    if (!p.platform) continue;
+    out[p.platform] = {
+      fetchedAt: p.fetchedAt ?? null,
+      stale: Boolean(p.error),
+      error: p.error ?? null,
+    };
+  }
+  return out;
+}
+
+export let FRESHNESS = buildFreshness();
+
+/** 陈旧阈值（小时）：超过则视为「数据可能过期」，顶部与工具栏提示 */
+export const STALE_HOURS = 36;
+
+/** 返回陈旧平台列表（含平台名与天数），供 UI 提示 */
+export function staleList(now = new Date()): { platform: string; days: number }[] {
+  const res: { platform: string; days: number }[] = [];
+  for (const [k, v] of Object.entries(FRESHNESS)) {
+    if (!v.fetchedAt) continue;
+    const t = new Date(v.fetchedAt).getTime();
+    if (Number.isNaN(t)) continue;
+    const hours = (now.getTime() - t) / 3600000;
+    if (hours >= STALE_HOURS) res.push({ platform: k, days: Math.floor(hours / 24) });
+  }
+  return res.sort((a, b) => b.days - a.days);
+}
 
 /**
  * 数据源：data/updates.json（npm run sync / Actions 生成，构建时打包）。
@@ -53,7 +98,7 @@ function emit(): void {
 
 function applyRemote(data: unknown): boolean {
   if (!data || typeof data !== "object") return false;
-  const d = data as { generatedAt?: string; platforms?: { items?: AnimeItem[] }[] };
+  const d = data as { generatedAt?: string; platforms?: RawPlatform[] };
   if (!Array.isArray(d.platforms)) return false;
   const list: AnimeItem[] = [];
   for (const p of d.platforms) {
@@ -63,6 +108,17 @@ function applyRemote(data: unknown): boolean {
   ITEMS = list;
   GENERATED_AT = d.generatedAt ?? GENERATED_AT;
   WEEK_START = computeWeekStart();
+  // 远端刷新同样要更新各平台新鲜度，否则顶部提示会停留在构建时状态
+  const fresh: Record<string, PlatformFreshness> = {};
+  for (const p of d.platforms) {
+    if (!p.platform) continue;
+    fresh[p.platform] = {
+      fetchedAt: p.fetchedAt ?? null,
+      stale: Boolean(p.error),
+      error: p.error ?? null,
+    };
+  }
+  FRESHNESS = fresh;
   emit();
   return true;
 }

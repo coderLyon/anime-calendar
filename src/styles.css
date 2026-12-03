@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    追番日历 · G0 设计原型
    Design tokens + 组件库 + 响应式规则   ============================================================ */
 
@@ -524,6 +524,18 @@ svg { display: block; }
 .search-box svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .search-box input { flex: 1; border: none; outline: none; background: transparent; color: var(--ink); font-size: 13px; font-family: inherit; }
 .search-box input::placeholder { color: var(--ink-3); }
+/* 桌面端快捷键提示（/ 聚焦搜索）：移动端无物理键盘，由媒体查询隐藏 */
+.search-kbd {
+  flex: none;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-3);
+}
 
 /* 平台筛选 chip（原型内联样式，M0 归入样式表） */
 .chip {
@@ -718,6 +730,84 @@ svg { display: block; }
   .container { padding: 0 var(--s4); }
   .page { padding-top: var(--s4); padding-bottom: var(--s7); }
   .app-header { height: 58px; }
+
+  /* ---- 移动端首屏压缩：把 6 段纵向堆叠压成紧凑排布 ----
+     改前首屏被「数据提示 + 页头 + 周导航 + 今日条 + 工具栏 + 筛选」占满，
+     首张剧集卡片落在 88% 视高位置，用户要滚动才看到内容。 */
+  .warn-banner {
+    padding: 8px 10px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    margin-bottom: var(--s3);
+    align-items: center;
+  }
+  .warn-banner .warn-body { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* details 折叠态：只保留标题行，details 展开后恢复正常流式文本 */
+  details.warn-banner { display: block; }
+  details.warn-banner .warn-text { display: block; }
+  details.warn-banner[open] .warn-body { display: block; -webkit-line-clamp: unset; margin-top: 4px; }
+  .warn-banner .warn-actions { align-self: center; }
+  .warn-banner .warn-actions .btn { height: 28px; padding: 0 10px; font-size: 11.5px; }
+
+  /* 旧数据提示默认折叠为一行摘要（见 StaleBanner 的 details 实现） */
+  .stale-banner summary { cursor: pointer; list-style: none; }
+  .stale-banner summary::-webkit-details-marker { display: none; }
+  .stale-banner[open] .warn-summary-arrow { transform: rotate(180deg); }
+  .warn-summary-arrow { display: inline-block; transition: transform .15s; margin-left: 4px; }
+
+  /* 页头一行化：h1 与周导航同排，副信息压缩为单行可省略。
+     注意：nowrap 只能作用于看板页（.page-head-compact）。日历页/追番页的 .page-head
+     结构不同（标题+副标题+操作按钮），nowrap 会让内容无法换行而撑出视口（实测 375px 溢出 62px）。 */
+  .page-head { margin-bottom: var(--s3); }
+  .page-head-compact { align-items: center; flex-wrap: nowrap; gap: var(--s2); }
+  .page-head-main { display: flex; align-items: center; gap: var(--s2); min-width: 0; flex: 1; }
+  /* 以下省略式排版只用于看板页紧凑页头；
+     日历/追番页的 .sub 是长句说明，必须允许换行（否则撑破视口）。 */
+  .page-head-compact h1 { font-size: 17px; flex: none; }
+  .page-head-compact .sub {
+    margin-top: 0;
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--ink-3);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* 移动端副信息只保留「周区间」与「更新时间」，数据源列表让位给内容 */
+  .page-head-compact .sub-source, .page-head-compact .sub-sep { display: none; }
+
+  /* 周导航并入页头右上，避免独占一行 */
+  .page-head-compact .week-nav { margin-top: 0; flex: none; }
+  .week-nav { gap: 6px; }
+  .week-nav .btn { width: 30px; height: 30px; }
+
+  .today-strip { margin-bottom: var(--s3); }
+  .toolbar { margin-bottom: var(--s3); gap: var(--s2); }
+  .toolbar.filter-bar { margin-bottom: var(--s3); }
+
+  /* 短剧过滤：移动端只保留开关 + 阈值下拉，隐藏解释性文案（可点开关看 title） */
+  .short-filter { gap: 4px; }
+  .short-filter .filter-hint { display: none; }
+  .short-filter .chip { min-height: 34px; padding: 0 10px; font-size: 12px; }
+  .short-filter-select { height: 34px; font-size: 12px; }
+
+  /* 平台 tab 在移动端收紧，减少纵向占用 */
+  .toolbar .tab-row { padding-bottom: 2px; }
+  .tab { height: 34px; padding: 0 10px; font-size: 12.5px; }
+
+  /* 快捷键提示移动端无效，隐藏以免占位文案被截断 */
+  .search-kbd { display: none; }
+  .search-box input { font-size: 13px; }
+
+  /* 今日条：单行高度收敛 */
+  .today-strip { padding: 7px 9px; }
+  .today-strip-label { padding: 2px 7px; font-size: 11px; }
+
+  /* 移动端隐藏装饰性说明文案，优先让内容进入首屏 */
+  .board-meta, .filter-count { display: none; }
+
+  /* 平台 tab 在移动端收紧，减少纵向占用 */
   .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
   .brand-name { font-size: 15px; }
   .brand-sub { display: none; }
@@ -738,12 +828,21 @@ svg { display: block; }
     min-width: 0;
     max-width: 100%;
     margin-right: 0;
-    padding-right: 0;
+    /* 右侧留出渐隐提示的空间：滚动条在移动端不可见，靠渐隐暗示「右边还有内容」 */
+    padding-right: 28px;
     overflow-x: auto;
     overflow-y: hidden;
-    scrollbar-width: thin;
+    scrollbar-width: none;
     scrollbar-color: var(--line-strong) transparent;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    position: relative;
+    /* 右侧渐隐：暗示横向可滚动（爱奇艺 tab 曾被裁切且无任何提示） */
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
   }
+  .toolbar .tab-row::-webkit-scrollbar { display: none; }
+  .toolbar .tab-row > * { scroll-snap-align: start; }
   .board-meta { display: none; }
 
   /* 移动端：操作按钮图标化（回到本周/回到今天/返回看板/导出/导入/追番日历） */
@@ -761,9 +860,31 @@ svg { display: block; }
     justify-content: center;
   }
 
-  .tab, .icon-btn, .nav-btn { position: relative; }
+  /* 触控目标扩大：视觉尺寸保持紧凑，但可点击/触摸区域补齐到 ≥44px。
+     原实现 .tab::before 伪元素 inset:-6px 会被父级 overflow 裁切，
+     改用透明描边（不改变布局、不被裁切）。 */
+  .tab, .icon-btn, .nav-btn, .chip, .m-tab {
+    position: relative;
+  }
   .tab::before, .icon-btn::before, .nav-btn::before {
     content: ""; position: absolute; inset: -6px; border-radius: inherit;
+  }
+  .icon-btn, .nav-btn, .header-actions .btn.ghost {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .chip { min-height: 38px; }
+  .m-tab { min-height: 58px; }
+  /* 卡片内的星标/屏蔽按钮：视觉 26px，触摸区 44px */
+  .m-card .star-btn, .m-card .block-btn {
+    min-width: 32px;
+    min-height: 32px;
+  }
+  .m-card .star-btn::before, .m-card .block-btn::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
   }
   .today-strip { padding: 9px 10px; gap: 8px; }
   .today-strip-label { font-size: 11.5px; padding: 3px 8px; }
@@ -995,6 +1116,15 @@ svg { display: block; }
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
+}
+/* 筛选折叠开关：仅 <768 移动端出现；桌面端徽章直接平铺，不需要入口按钮 */
+.filter-toggle { display: none; }
+.filter-toggle .chip-caret { font-size: 9px; opacity: 0.7; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+@media (max-width: 767px) {
+  .filter-toggle { display: inline-flex; flex: none; }
+  .chip-list { display: none; flex-basis: 100%; }
+  .chip-list.open { display: flex; }
 }
 .filter-count {
   color: var(--ink-3);

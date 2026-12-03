@@ -10,7 +10,7 @@ import { posterGlyph, posterStyle } from "../lib/poster";
 import { useBlocked } from "../store/blocked";
 import { useFollows } from "../store/follows";
 import { TODAY } from "../store/data";
-import type { Mode, PlatformFilter } from "../types";
+import type { AnimeItem, Mode, PlatformFilter } from "../types";
 import { useToast } from "./Toast";
 
 interface MobileBoardProps {
@@ -20,9 +20,11 @@ interface MobileBoardProps {
   filters: ItemFilters;
   day: number;
   onDayChange: (d: number) => void;
+  /** 历史周取数与桌面看板一致，由 HomeView 注入 */
+  getItemsForDate?: (date: Date) => AnimeItem[];
 }
 
-export function MobileBoard({ platform, mode, weekStart, filters, day, onDayChange }: MobileBoardProps) {
+export function MobileBoard({ platform, mode, weekStart, filters, day, onDayChange, getItemsForDate }: MobileBoardProps) {
   const dur = (sec?: number | null) => formatDuration(sec);
   const { isFollowedOn, toggle } = useFollows();
   const { isBlocked, toggle: toggleBlock } = useBlocked();
@@ -30,7 +32,8 @@ export function MobileBoard({ platform, mode, weekStart, filters, day, onDayChan
   const touchX = useRef<number | null>(null);
 
   const date = addDays(weekStart, day - 1);
-  const items = mode === "empty" ? [] : applyFilters(itemsOn(date, platform), filters);
+  const source = getItemsForDate ? getItemsForDate(date) : itemsOn(date, platform);
+  const items = mode === "empty" ? [] : applyFilters(source, filters);
 
   const onTouchStart = (e: React.TouchEvent) => {
     touchX.current = e.touches[0].clientX;
@@ -51,7 +54,8 @@ export function MobileBoard({ platform, mode, weekStart, filters, day, onDayChan
           const d = addDays(weekStart, i);
           const wd = i + 1;
           const isToday = sameDay(d, TODAY);
-          const count = applyFilters(itemsOn(d, platform), filters).length;
+          const daySource = getItemsForDate ? getItemsForDate(d) : itemsOn(d, platform);
+          const count = applyFilters(daySource, filters).length;
           return (
             <button key={wd} data-mday={wd} className={`m-tab ${day === wd ? "active" : ""}`} onClick={() => onDayChange(wd)}>
               <span className="dow">
