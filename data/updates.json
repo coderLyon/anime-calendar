@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:55:36.606Z",
+  "generatedAt": "2026-12-03T16:06:29.437Z",
   "platforms": [
     {
       "platform": "bili",
@@ -387,7 +387,7 @@
           "predicted": true
         }
       ],
-      "fetchedAt": "2026-12-03T15:51:01.914Z",
+      "fetchedAt": "2026-12-03T16:00:31.865Z",
       "warnings": [
         "已保留 2 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
         "已生成下周预计排期 11 条（本周未完结条目 +7 天推导，前端标「预计」）"
@@ -3857,6 +3857,7 @@
           "predicted": true
         }
       ],
+      "error": "超时（>240s）",
       "fetchedAt": "2026-12-03T15:54:14.144Z",
       "warnings": [
         "已保留 75 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
@@ -5470,7 +5471,7 @@
           "predicted": true
         }
       ],
-      "fetchedAt": "2026-12-03T15:55:13.570Z",
+      "fetchedAt": "2026-12-03T16:05:50.583Z",
       "warnings": [
         "已保留 2 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
         "已生成下周预计排期 47 条（本周未完结条目 +7 天推导，前端标「预计」）",
@@ -5516,6 +5517,24 @@
           "rule": "每周一、五更新",
           "duration": 691,
           "total": 238
+        },
+        {
+          "id": "iqiyi-2026-11-30-诡异降临：我成了移动庇护所",
+          "platform": "iqiyi",
+          "title": "诡异降临：我成了移动庇护所",
+          "poster": "https://pic3.iqiyipic.com/image/20261123/78/f8/a_101846188_m_601_m1_318_424.avif",
+          "episode": "第16集",
+          "updateTime": "10:00",
+          "date": "2026-11-30",
+          "weekday": 1,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_dst0wmco0s.html",
+          "badge": null,
+          "albumId": "4158126942409601",
+          "tvId": "6969718242241700",
+          "rule": "每日更新",
+          "duration": 174,
+          "total": 16
         },
         {
           "id": "iqiyi-2026-11-30-诸天万界游：开局大圣求我加好友",
@@ -5603,27 +5622,9 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
-        },
-        {
-          "id": "iqiyi-2026-12-01-万人嫌我转修无情道",
-          "platform": "iqiyi",
-          "title": "万人嫌我转修无情道",
-          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
-          "episode": "第14集",
-          "updateTime": "11:00",
-          "date": "2026-12-01",
-          "weekday": 2,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
-          "badge": null,
-          "albumId": "6911160131714801",
-          "tvId": "8298104885931700",
-          "rule": "每周二、四、六更新",
-          "duration": 786,
-          "total": 15
         },
         {
           "id": "iqiyi-2026-12-01-异世界战纪",
@@ -5747,7 +5748,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -5837,7 +5838,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -5858,24 +5859,6 @@
           "rule": "每周一、四、五、六、日更新",
           "duration": 190,
           "total": 18
-        },
-        {
-          "id": "iqiyi-2026-12-03-万人嫌我转修无情道",
-          "platform": "iqiyi",
-          "title": "万人嫌我转修无情道",
-          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
-          "episode": "第14集",
-          "updateTime": "11:00",
-          "date": "2026-12-03",
-          "weekday": 4,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
-          "badge": null,
-          "albumId": "6911160131714801",
-          "tvId": "8298104885931700",
-          "rule": "每周二、四、六更新",
-          "duration": 786,
-          "total": 15
         },
         {
           "id": "iqiyi-2026-12-03-雪王来了！",
@@ -6017,7 +6000,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -6197,7 +6180,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -6254,60 +6237,6 @@
           "rule": "每周五、六、日更新",
           "duration": 278,
           "total": 12
-        },
-        {
-          "id": "iqiyi-2026-12-05-万人嫌我转修无情道",
-          "platform": "iqiyi",
-          "title": "万人嫌我转修无情道",
-          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
-          "episode": "第14集",
-          "updateTime": "11:00",
-          "date": "2026-12-05",
-          "weekday": 6,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
-          "badge": null,
-          "albumId": "6911160131714801",
-          "tvId": "8298104885931700",
-          "rule": "每周二、四、六更新",
-          "duration": 786,
-          "total": 15
-        },
-        {
-          "id": "iqiyi-2026-12-05-名侦探柯南",
-          "platform": "iqiyi",
-          "title": "名侦探柯南",
-          "poster": "https://pic8.iqiyipic.com/image/20241024/90/03/a_100006957_m_601_m76_318_424.avif",
-          "episode": "第1281集",
-          "updateTime": "15:30",
-          "date": "2026-12-05",
-          "weekday": 6,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_19rrnaxilc.html",
-          "badge": null,
-          "albumId": "202134201",
-          "tvId": "302725300",
-          "rule": "每周六更新",
-          "duration": 1497,
-          "total": 1281
-        },
-        {
-          "id": "iqiyi-2026-12-05-名侦探柯南 普通话",
-          "platform": "iqiyi",
-          "title": "名侦探柯南 普通话",
-          "poster": "https://pic7.iqiyipic.com/image/20260206/82/3b/a_50167419_m_601_m97_318_424.avif",
-          "episode": "第1281集",
-          "updateTime": "15:33",
-          "date": "2026-12-05",
-          "weekday": 6,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_19rrjzffvk.html",
-          "badge": null,
-          "albumId": "106741901",
-          "tvId": "108648400",
-          "rule": "每周六更新",
-          "duration": 1497,
-          "total": 1281
         },
         {
           "id": "iqiyi-2026-12-05-异世界战纪",
@@ -6413,7 +6342,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -6528,6 +6457,25 @@
           "predicted": true
         },
         {
+          "id": "iqiyi-2026-11-30-诡异降临：我成了移动庇护所-pred",
+          "platform": "iqiyi",
+          "title": "诡异降临：我成了移动庇护所",
+          "poster": "https://pic3.iqiyipic.com/image/20261123/78/f8/a_101846188_m_601_m1_318_424.avif",
+          "episode": "第17集",
+          "updateTime": "10:00",
+          "date": "2026-12-07",
+          "weekday": 1,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_dst0wmco0s.html",
+          "badge": null,
+          "albumId": "4158126942409601",
+          "tvId": "6969718242241700",
+          "rule": "每日更新",
+          "duration": 174,
+          "total": 16,
+          "predicted": true
+        },
+        {
           "id": "iqiyi-2026-11-30-诸天万界游：开局大圣求我加好友-pred",
           "platform": "iqiyi",
           "title": "诸天万界游：开局大圣求我加好友",
@@ -6617,28 +6565,9 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16,
-          "predicted": true
-        },
-        {
-          "id": "iqiyi-2026-12-01-万人嫌我转修无情道-pred",
-          "platform": "iqiyi",
-          "title": "万人嫌我转修无情道",
-          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
-          "episode": "第15集",
-          "updateTime": "11:00",
-          "date": "2026-12-08",
-          "weekday": 2,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
-          "badge": null,
-          "albumId": "6911160131714801",
-          "tvId": "8298104885931700",
-          "rule": "每周二、四、六更新",
-          "duration": 786,
-          "total": 15,
           "predicted": true
         },
         {
@@ -6769,7 +6698,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16,
           "predicted": true
@@ -6864,7 +6793,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16,
           "predicted": true
@@ -6886,25 +6815,6 @@
           "rule": "每周一、四、五、六、日更新",
           "duration": 190,
           "total": 18,
-          "predicted": true
-        },
-        {
-          "id": "iqiyi-2026-12-03-万人嫌我转修无情道-pred",
-          "platform": "iqiyi",
-          "title": "万人嫌我转修无情道",
-          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
-          "episode": "第15集",
-          "updateTime": "11:00",
-          "date": "2026-12-10",
-          "weekday": 4,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
-          "badge": null,
-          "albumId": "6911160131714801",
-          "tvId": "8298104885931700",
-          "rule": "每周二、四、六更新",
-          "duration": 786,
-          "total": 15,
           "predicted": true
         },
         {
@@ -7035,7 +6945,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16,
           "predicted": true
@@ -7225,7 +7135,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16,
           "predicted": true
@@ -7285,63 +7195,6 @@
           "rule": "每周五、六、日更新",
           "duration": 278,
           "total": 12,
-          "predicted": true
-        },
-        {
-          "id": "iqiyi-2026-12-05-万人嫌我转修无情道-pred",
-          "platform": "iqiyi",
-          "title": "万人嫌我转修无情道",
-          "poster": "https://pic0.iqiyipic.com/image/20261202/b5/31/a_101731139_m_601_m2_318_424.avif",
-          "episode": "第15集",
-          "updateTime": "11:00",
-          "date": "2026-12-12",
-          "weekday": 6,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_227hky9xnq4.html",
-          "badge": null,
-          "albumId": "6911160131714801",
-          "tvId": "8298104885931700",
-          "rule": "每周二、四、六更新",
-          "duration": 786,
-          "total": 15,
-          "predicted": true
-        },
-        {
-          "id": "iqiyi-2026-12-05-名侦探柯南-pred",
-          "platform": "iqiyi",
-          "title": "名侦探柯南",
-          "poster": "https://pic8.iqiyipic.com/image/20241024/90/03/a_100006957_m_601_m76_318_424.avif",
-          "episode": "第1282集",
-          "updateTime": "15:30",
-          "date": "2026-12-12",
-          "weekday": 6,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_19rrnaxilc.html",
-          "badge": null,
-          "albumId": "202134201",
-          "tvId": "302725300",
-          "rule": "每周六更新",
-          "duration": 1497,
-          "total": 1281,
-          "predicted": true
-        },
-        {
-          "id": "iqiyi-2026-12-05-名侦探柯南 普通话-pred",
-          "platform": "iqiyi",
-          "title": "名侦探柯南 普通话",
-          "poster": "https://pic7.iqiyipic.com/image/20260206/82/3b/a_50167419_m_601_m97_318_424.avif",
-          "episode": "第1282集",
-          "updateTime": "15:33",
-          "date": "2026-12-12",
-          "weekday": 6,
-          "svip": false,
-          "url": "https://www.iqiyi.com/v_19rrjzffvk.html",
-          "badge": null,
-          "albumId": "106741901",
-          "tvId": "108648400",
-          "rule": "每周六更新",
-          "duration": 1497,
-          "total": 1281,
           "predicted": true
         },
         {
@@ -7453,7 +7306,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16,
           "predicted": true
@@ -7535,15 +7388,10 @@
           "predicted": true
         }
       ],
-      "fetchedAt": "2026-12-03T15:55:36.606Z",
+      "fetchedAt": "2026-12-03T16:06:29.436Z",
       "warnings": [
-        "内容类型排除（动态漫/AI动漫/泡面番）：全民诡异：开局掌握零元购 动态漫画",
-        "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
-        "内容类型排除（动态漫/AI动漫/泡面番）：全民诡异：开局掌握零元购 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：末世钞能力者 动态漫画",
-        "内容类型排除（动态漫/AI动漫/泡面番）：斗罗大陆5重生唐三 动态漫画",
-        "内容类型排除（动态漫/AI动漫/泡面番）：全民诡异：开局掌握零元购 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：神级奸商：全服求我别薅了 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
@@ -7553,12 +7401,11 @@
         "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：神级奸商：全服求我别薅了 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：我真没想重生啊 动态漫画",
-        "内容类型排除（动态漫/AI动漫/泡面番）：斗罗大陆3龙王传说 动态漫画 合集",
-        "内容类型排除（动态漫/AI动漫/泡面番）：只有我能用召唤术 动态漫画",
         "内容类型排除（动态漫/AI动漫/泡面番）：我真没想重生啊 动态漫画",
-        "已保留 28 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
-        "已排除 19 条动态漫/AI动漫/泡面番条目",
-        "已生成下周预计排期 55 条（本周未完结条目 +7 天推导，前端标「预计」）",
+        "内容类型排除（动态漫/AI动漫/泡面番）：全民御兽：开局山海经，我横扫全球 动态漫画",
+        "已保留 29 条不足 5 分钟（<300 秒）的短条目，前端「过滤短剧」默认隐藏可调整",
+        "已排除 13 条动态漫/AI动漫/泡面番条目",
+        "已生成下周预计排期 51 条（本周未完结条目 +7 天推导，前端标「预计」）",
         "1 条剧集已完结，不生成下周排期"
       ]
     }

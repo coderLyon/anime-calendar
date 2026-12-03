@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T15:55:36.629Z",
+  "updatedAt": "2026-12-03T16:06:29.452Z",
   "weeks": [
     {
       "weekStart": "2026-11-30",
@@ -2337,7 +2337,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -2355,7 +2355,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -2373,7 +2373,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -2391,7 +2391,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -2409,7 +2409,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -2444,7 +2444,7 @@
           "badge": null,
           "albumId": "4158126942409601",
           "tvId": "6969718242241700",
-          "rule": "每周二、三、四、五、六、日更新",
+          "rule": "每日更新",
           "duration": 174,
           "total": 16
         },
@@ -4162,6 +4162,24 @@
           "rule": "每周六更新",
           "duration": 1497,
           "total": 1281
+        },
+        {
+          "id": "iqiyi-2026-11-30-诡异降临：我成了移动庇护所",
+          "platform": "iqiyi",
+          "title": "诡异降临：我成了移动庇护所",
+          "poster": "https://pic3.iqiyipic.com/image/20261123/78/f8/a_101846188_m_601_m1_318_424.avif",
+          "episode": "第16集",
+          "updateTime": "10:00",
+          "date": "2026-11-30",
+          "weekday": 1,
+          "svip": false,
+          "url": "https://www.iqiyi.com/v_dst0wmco0s.html",
+          "badge": null,
+          "albumId": "4158126942409601",
+          "tvId": "6969718242241700",
+          "rule": "每日更新",
+          "duration": 174,
+          "total": 16
         }
       ]
     },
