@@ -7,6 +7,7 @@
 | `node scripts/verify/youku-today.mjs` | 优酷按标题定位「今/今天」tab 锚定今天（**不假定 index 0**，页面存在「一,今,三,四…」变体）、7 天日期连续不错位 | 秒级 |
 | `node scripts/verify/iqiyi-today.mjs` | 爱奇艺当天有数据（v7 频道接口优先 + 浏览器补时，逐日点击兜底） | 秒级（接口通道）/ 约 6 分钟（兜底） |
 | `node scripts/verify/tencent-duration.mjs` | 腾讯 GetPageData 时长匹配（季号不误当集数、斩神/茶啊二中 >300s） | 约 6 分钟 |
+| `node scripts/verify/youku-duration.mjs` | 优酷 show_page 时长/总集数富集（**验证 3s 间隔零风控**；间隔过小会连续命中 `_____tmd_____/punish` 并使整轮同步超时） | 约 1 分钟 |
 | `node scripts/verify/data-fields.mjs` | 同步后 total（总集数）与 rule（更新规则）覆盖度 + 非法值检查（CI 同款，不足时 `::warning::` 不阻断） | 秒级 |
 
 历史教训：爱奇艺「今天」tab 与优酷「今」tab 曾多次回归（重复点击激活 tab 导致卡片清空、date 字段缺失回退周一索引导致错位）。任何抓取器改动都不得破坏以下约定：

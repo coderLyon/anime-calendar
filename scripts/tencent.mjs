@@ -180,8 +180,9 @@ export async function scrape({ fetchLimit = 40, log = () => {} } = {}) {
     if (!items.length) throw new Error("未解析到任何周更卡片");
 
     const deduped = dedupPipeline(items, log);
-    await resolveLatestVideos(deduped, browser, { fetchLimit, log });
-    await enrichTencentDurations(deduped, { log });
+    // 接口优先解析最新集，顺带回填时长/总集数，避免 enrich 再请求一遍同一批 cid
+    const apiMeta = await resolveLatestVideos(deduped, browser, { fetchLimit, log });
+    await enrichTencentDurations(deduped, { log, apiMeta });
     return { platform: PLATFORM, label: LABEL, items: deduped, fetchedAt: new Date().toISOString(), warnings: [] };
   } finally {
     if (browser) await browser.close().catch(() => {});
@@ -266,24 +267,71 @@ function dedupMonSunSameWeek(items, log) {
   return items.filter((i) => !remove.has(i));
 }
 
-/** 最新正剧集 URL 解析（extractLatestVid）：封面页分集列表「点击」解析，按 cid 缓存 */
+/**
+ * 最新正剧集 URL 解析。
+ *
+ * 策略：**分集接口（GetPageData）优先，浏览器点击兜底**。
+ * 2026-12 实测：接口单次约 100~200ms 且同时返回 vid 与 duration；
+ * 原实现逐条开浏览器页面点击分集列表，单部约 10s，40 部即 ~400s，
+ * 超过平台 480s 硬超时并导致整份腾讯数据丢失（线上表现为持续回退旧快照）。
+ * 接口取不到 vid 时才退回浏览器，避免慢路径吞掉时间预算。
+ */
 async function resolveLatestVideos(items, browser, { fetchLimit, log }) {
   const cache = createCache();
   const cidOf = (i) => i.id.split("-")[1];
   const uniq = [...new Map(items.filter((i) => /\/x\/cover\//.test(i.url)).map((i) => [cidOf(i), i])).values()];
   let fetched = 0;
+  const needBrowser = [];
+  // cid → { byEp: Map<集数, 时长>, maxEp, minEp }：接口已取到的分集元数据
+  const meta = new Map();
   for (const it of uniq) {
     if (fetched >= fetchLimit) break;
     const cid = cidOf(it);
     if (cache.get(cid) !== undefined) continue;
     fetched++;
     try {
-      const vid = await extractLatestVid(browser, cid, epNumOf(it.episode), log);
-      cache.set(cid, vid);
-      if (vid) it.url = `https://v.qq.com/x/page/${vid}.html`;
+      // API 优先：按卡片集数精确匹配，否则取最新正片
+      const list = await fetchEpisodeList(cid, "");
+      const real = list.filter((x) => !x.extra && x.epNum > 0);
+      const target = epNumOf(it.episode);
+      const hit = target != null ? real.find((x) => x.epNum === target) : null;
+      const pick = hit ?? (real.length ? real.reduce((a, b) => (b.epNum > a.epNum ? b : a)) : null);
+      if (pick?.vid) {
+        cache.set(cid, pick.vid);
+        it.url = `https://v.qq.com/x/page/${pick.vid}.html`;
+        // 顺带缓存该 cid 的「集数 → 时长/最大集数」，供 enrichTencentDurations 复用，
+        // 避免对同一 cid 重复请求一次接口
+        if (!meta.has(cid)) {
+          meta.set(cid, {
+            byEp: new Map(real.map((x) => [x.epNum, x.duration])),
+            maxEp: real.length ? real.reduce((a, b) => (b.epNum > a.epNum ? b : a)).epNum : 0,
+            minEp: real.length ? real.reduce((a, b) => (b.epNum < a.epNum ? b : a)).epNum : 0,
+          });
+        }
+        continue;
+      }
+      cache.set(cid, null);
+      needBrowser.push(it);
     } catch (err) {
       cache.set(cid, null);
-      log(`最新集解析失败 ${it.title}: ${err.message}`);
+      needBrowser.push(it);
+      log(`最新集接口解析失败 ${it.title}: ${err.message}`);
+    }
+    // 接口请求间隔极小即可（实测 100~200ms 响应，无风控）
+    await sleep(150);
+  }
+  // 浏览器兜底：仅处理接口未命中的少数条目
+  if (needBrowser.length) {
+    log(`最新集接口未命中 ${needBrowser.length} 部，转浏览器兜底…`);
+    for (const it of needBrowser) {
+      const cid = cidOf(it);
+      try {
+        const vid = await extractLatestVid(browser, cid, epNumOf(it.episode), log);
+        cache.set(cid, vid);
+        if (vid) it.url = `https://v.qq.com/x/page/${vid}.html`;
+      } catch (err) {
+        log(`最新集浏览器兜底失败 ${it.title}: ${err.message}`);
+      }
     }
   }
   for (const it of items) {
@@ -291,6 +339,7 @@ async function resolveLatestVideos(items, browser, { fetchLimit, log }) {
     const vid = cache.get(cid);
     if (vid) it.url = `https://v.qq.com/x/page/${vid}.html`;
   }
+  return meta;
 }
 
 /** 剧集文案 → 集数（「第234集 / 14集全 / Ⅱ-3」取首个数字；无法解析返回 null） */
@@ -463,11 +512,27 @@ async function fetchEpisodeList(cid, vid) {
  * 按条目集数匹配（如第601集 ↔ 第601话），匹配不到回退「非花絮/预告的最新集」；
  * 同 cid 复用一次请求，请求间隔 300ms，失败仅告警不影响发布。
  */
-async function enrichTencentDurations(items, { fetchLimit = 60, log = () => {} } = {}) {
+async function enrichTencentDurations(items, { fetchLimit = 60, log = () => {}, apiMeta = new Map() } = {}) {
   const cidOf = (i) => i.id.split("-")[1];
   const vidOf = (i) => i.url?.match(/\/x\/page\/([a-z0-9]+)\.html/i)?.[1] ?? null;
+  // 先用 resolveLatestVideos 已取到的分集元数据回填，避免重复请求
+  for (const it of items) {
+    if (it.duration != null) continue;
+    const m = apiMeta.get(cidOf(it));
+    const ep = epNumOf(it.episode);
+    if (!m) continue;
+    const d = ep != null ? m.byEp.get(ep) : undefined;
+    if (d) it.duration = d;
+    else if (m.maxEp > 0) {
+      const latest = [...m.byEp.entries()].filter(([k, v]) => v > 0).sort((a, b) => b[0] - a[0])[0];
+      if (latest) it.duration = latest[1];
+    }
+  }
   const need = items.filter((i) => i.duration == null);
-  if (!need.length) return;
+  if (!need.length) {
+    log(`腾讯时长：全部命中接口缓存（${items.length} 条）`);
+    return;
+  }
   const uniq = [...new Map(need.map((i) => [cidOf(i), i])).values()].slice(0, fetchLimit);
   let ok = 0;
   for (const it of uniq) {

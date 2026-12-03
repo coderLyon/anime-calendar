@@ -12,6 +12,15 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const FINISHED_RE = /(大结局|完结|已完结|全\s*\d+\s*(话|集)|\d+\s*(话|集)\s*全)/;
 
+/**
+ * show_page 请求间隔。
+ * 2026-12 实测：3s 间隔连续 40 条请求零风控；1.2s 间隔约 3~5 条即触发
+ * _____tmd_____/punish 挑战页，随后触发的 3 次退避重试（8+12+16=36s）会把
+ * 单条耗时放大到 40s 量级，40 条直接超出平台 240s 超时上限并丢掉整份数据。
+ * 「慢慢来」比「撞墙后反复重试」更快，这是本抓取器的核心取舍。
+ */
+const SHOW_PAGE_DELAY_MS = 3000;
+
 export async function scrape({ fetchLimit = 40, log = () => {} } = {}) {
   const html = await fetchText("https://www.youku.com/ku/webcomic", { referer: "https://www.youku.com/" });
   const dataText = extractAssignedObject(html, "__INITIAL_DATA__");
@@ -193,7 +202,10 @@ async function enrichDurations(items, { fetchLimit, log }) {
     }
     results.set(it.title, dur ?? null);
     if (dur == null) failed.push(it);
-    await sleep(1200);
+    // 请求间隔 3s：2026-12 实测 3s 间隔连续 40 条零风控；
+    // 原 1.2s 间隔约 3~5 条即触发 _____tmd_____/punish，随后 3 次退避重试
+    // （8+12+16=36s）反而把单条耗时放大到 40s，40 条远超 240s 平台超时上限。
+    await sleep(SHOW_PAGE_DELAY_MS);
   }
 
   if (failed.length) {
@@ -313,8 +325,14 @@ async function fetchShowPage(url, log = () => {}) {
     } catch (err) {
       lastErr = err;
     }
-    log(`show_page 命中反爬挑战（第 ${attempt + 1} 次），冷却 ${8 + attempt * 4}s 后重试`);
-    await sleep((8 + attempt * 4) * 1000);
+    // 冷却重试只对「偶发挑战」有意义。一旦连续两次命中，说明已进入风控周期，
+    // 再退避重试只会持续加重风控并吞掉整轮的时间预算——直接放弃该条，交给浏览器兜底。
+    if (attempt >= 1) {
+      log(`show_page 连续命中反爬挑战，放弃重试（避免加剧风控）`);
+      break;
+    }
+    log(`show_page 命中反爬挑战（第 ${attempt + 1} 次），冷却 ${4 + attempt * 4}s 后重试`);
+    await sleep((4 + attempt * 4) * 1000);
   }
   throw lastErr ?? new Error("show_page 抓取失败");
 }
